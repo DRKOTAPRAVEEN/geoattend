@@ -852,6 +852,49 @@ appId: "1:204012695770:web:8683f4f95ac00a912a35e3204012695770"
       }
     }
 
+   var db = null;
+    var cloudRef = null;
+    var isSyncingFromCloud = false;
+
+    function initCloudSync() {
+      if (!window.__firebase_config || typeof firebase === 'undefined') return;
+      try {
+        var cfg = typeof window.__firebase_config === 'string'
+          ? JSON.parse(window.__firebase_config)
+          : window.__firebase_config;
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        var appId = window.__app_id || 'geoattend-prod';
+        cloudRef = db.collection('apps').doc(appId);
+
+        firebase.auth().signInAnonymously().then(function() {
+          // Listen for live updates from any other device
+          cloudRef.onSnapshot(function(snap) {
+            if (!snap.exists) {
+              // First-ever launch: push initial state up to Firestore
+              cloudRef.set({ json: JSON.stringify(state), updatedAt: Date.now() });
+              return;
+            }
+            var data = snap.data();
+            if (!data || !data.json) return;
+            isSyncingFromCloud = true;
+            try {
+              state = JSON.parse(data.json);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              routeApp();
+            } catch (err) {}
+            isSyncingFromCloud = false;
+          }, function(err) {
+            showToast('Cloud sync warning: ' + err.message, 'warn');
+          });
+        }).catch(function(err) {
+          showToast('Firebase Auth needed (enable Anonymous Auth): ' + err.message, 'warn');
+        });
+      } catch (e) {
+        showToast('Firebase init error: ' + e.message, 'err');
+      }
+    }
+
     function loadState() {
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
@@ -868,7 +911,6 @@ appId: "1:204012695770:web:8683f4f95ac00a912a35e3204012695770"
           .catch(function(err) { showToast('Save failed: ' + err.message, 'err'); });
       }
     }
-
     // ---- LANGUAGE TOGGLE (EN / TE) ----
     function toggleLang() {
       currentLang = currentLang === 'en' ? 'te' : 'en';
