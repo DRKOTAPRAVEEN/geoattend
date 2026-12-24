@@ -3,36 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f4f7f5" />
+  <meta name="theme-color" content="#fffaf5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>GeoAttend Enterprise v6 — 24/7 Medical HRMS</title>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #fffaf5;
+      --bg-grad: linear-gradient(180deg, #fff6f0 0%, #f5fbf8 52%, #f4f7ff 100%);
       --surface: #ffffff;
-      --surface-soft: #eef3f0;
-      --border: #d8e2dc;
-      --text: #102a22;
-      --muted: #526860;
-      --primary: #1b4332;
-      --primary-soft: #d8f3dc;
-      --accent: #3a5a98;
-      --accent-soft: #e8eefb;
-      --warn: #9a5b13;
-      --warn-soft: #fdf3e7;
-      --danger: #9f1239;
-      --danger-soft: #fbe8ea;
-      --radius: 18px;
-      --shadow: 0 2px 10px rgba(16, 42, 34, 0.05);
+      --surface-soft: #f7f4ff;
+      --border: #e9e2f5;
+      --text: #2a2438;
+      --muted: #6e6782;
+
+      /* Merry Pastel Palette */
+      --mint: #d8f5e7;
+      --mint-deep: #1e7a56;
+      --sky: #dceeff;
+      --sky-deep: #2563a8;
+      --lavender: #ece3ff;
+      --lavender-deep: #623ea8;
+      --peach: #ffe8d6;
+      --peach-deep: #b8561e;
+      --butter: #fff4cc;
+      --butter-deep: #9c6b08;
+      --rose: #ffe1ea;
+      --rose-deep: #be2656;
+
+      --radius: 22px;
+      --shadow: 0 6px 20px rgba(98, 62, 168, 0.08);
     }
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 14.5px;
       line-height: 1.4;
       overflow-x: hidden;
     }
@@ -41,145 +51,215 @@
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .hidden { display: none !important; }
     .err-banner {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-bottom: 1px solid #f4b6c2;
+      background: var(--rose);
+      color: var(--rose-deep);
+      border-bottom: 1px solid #f8b7cb;
       padding: 10px 14px;
       font-size: 12px;
       font-weight: 700;
     }
     .app-shell {
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
       position: relative;
     }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
-    .topbar-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
-    .topbar-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-weight: 800; font-size: 15.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Store Logo Badge */
+    .store-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(42, 36, 56, 0.1);
+    }
+    .store-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .store-logo-sm { width: 32px; height: 32px; border-radius: 10px; font-size: 11px; }
+
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .pill-green { background: var(--primary-soft); color: var(--primary); border-color: #b7e4c7; }
-    .pill-blue { background: var(--accent-soft); color: var(--accent); border-color: #c5d5f7; }
-    .pill-warn { background: var(--warn-soft); color: var(--warn); border-color: #f4d6b0; }
-    .pill-red { background: var(--danger-soft); color: var(--danger); border-color: #f4b6c2; }
-    .pill-gray { background: var(--surface-soft); color: var(--muted); border-color: var(--border); }
+    .pill-green { background: var(--mint); color: var(--mint-deep); border-color: #b4e8cf; }
+    .pill-blue { background: var(--sky); color: var(--sky-deep); border-color: #b7d8fb; }
+    .pill-warn { background: var(--butter); color: var(--butter-deep); border-color: #f6df8f; }
+    .pill-red { background: var(--rose); color: var(--rose-deep); border-color: #f7b8cc; }
+    .pill-lav { background: var(--lavender); color: var(--lavender-deep); border-color: #d6c3fa; }
+    .pill-peach { background: var(--peach); color: var(--peach-deep); border-color: #f9cbb0; }
+    .pill-gray { background: #f2eef9; color: var(--muted); border-color: var(--border); }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       box-shadow: var(--shadow);
     }
+    .card-pastel-mint { background: linear-gradient(135deg, #ffffff 0%, #effcf5 100%); border-color: #c8edd9; }
+    .card-pastel-sky { background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%); border-color: #c9e0fa; }
+    .card-pastel-peach { background: linear-gradient(135deg, #ffffff 0%, #fff4eb 100%); border-color: #fad8be; }
+    .card-pastel-lav { background: linear-gradient(135deg, #ffffff 0%, #f5efff 100%); border-color: #ddd0fb; }
     .card + .card { margin-top: 12px; }
-    .card-title { font-size: 14px; font-weight: 800; margin: 0 0 4px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card-sub { font-size: 11.5px; color: var(--muted); margin: 0 0 10px 0; }
-    .main-pad { padding: 12px 14px 86px 14px; flex: 1; }
+    .card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 4px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 0 0 10px 0; }
+    .main-pad { padding: 14px 14px 96px 14px; flex: 1; }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 13px;
-      transition: transform 0.08s ease;
+      padding: 12px 15px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #34b885, #1e8e68); color: #fff; box-shadow: 0 4px 12px rgba(30, 142, 104, 0.25); }
+    .btn-accent { background: linear-gradient(135deg, #5d96f0, #3a6ec8); color: #fff; box-shadow: 0 4px 12px rgba(58, 110, 200, 0.22); }
     .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #f4d6b0; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #f4b6c2; }
-    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; }
+    .btn-warn { background: var(--butter); color: var(--butter-deep); border: 1px solid #f5dd88; }
+    .btn-danger { background: var(--rose); color: var(--rose-deep); border: 1px solid #f7b8cc; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 12px; }
     .btn-full { width: 100%; }
+
     .field {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
       color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
     }
-    .field:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
-    .label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field:focus { outline: none; border-color: #8f6be8; box-shadow: 0 0 0 3px var(--lavender); }
+    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stack > * + * { margin-top: 8px; }
+    .stack > * + * { margin-top: 9px; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .row-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .kpi { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
-    .kpi-num { font-size: 20px; font-weight: 800; line-height: 1.1; }
-    .kpi-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    .kpi { border-radius: 18px; padding: 12px 8px; text-align: center; border: 1px solid transparent; }
+    .kpi-mint { background: var(--mint); color: var(--mint-deep); border-color: #b4e8cf; }
+    .kpi-rose { background: var(--rose); color: var(--rose-deep); border-color: #f7b8cc; }
+    .kpi-butter { background: var(--butter); color: var(--butter-deep); border-color: #f5dd88; }
+    .kpi-sky { background: var(--sky); color: var(--sky-deep); border-color: #b7d8fb; }
+    .kpi-num { font-size: 22px; font-weight: 900; line-height: 1.1; }
+    .kpi-lbl { font-size: 11px; font-weight: 700; margin-top: 3px; opacity: 0.9; }
+
     .big-punch-btn {
       width: 100%;
-      padding: 20px 16px;
-      border-radius: 22px;
-      font-size: 18px;
+      padding: 22px 16px;
+      border-radius: 24px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: 0.02em;
       color: #fff;
-      background: linear-gradient(135deg, #1b4332, #2d6a4f);
-      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.22);
+      background: linear-gradient(135deg, #2ec28b, #1d8f69);
+      box-shadow: 0 10px 24px rgba(30, 143, 105, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
     }
     .big-punch-btn.out {
-      background: linear-gradient(135deg, #9f1239, #be123c);
-      box-shadow: 0 8px 20px rgba(159, 18, 57, 0.22);
+      background: linear-gradient(135deg, #f25f84, #cf355f);
+      box-shadow: 0 10px 24px rgba(207, 53, 95, 0.28);
     }
+
     .role-btn {
-      padding: 10px 8px;
-      border-radius: 12px;
+      padding: 13px 8px;
+      border-radius: 16px;
       border: 1.5px solid var(--border);
       background: #fff;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       color: var(--text);
       text-align: center;
+      transition: all 0.12s ease;
     }
-    .role-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .role-btn.active {
+      background: linear-gradient(135deg, var(--lavender), var(--sky));
+      border-color: #9e82e8;
+      color: #362070;
+      box-shadow: 0 4px 12px rgba(98, 62, 168, 0.16);
+    }
+
+    /* Quick Store Chip List (Mobile Friendly) */
+    .store-pick-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 2px; }
+    .store-pick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      text-align: left;
+      width: 100%;
+    }
+    .store-pick-item.active {
+      background: var(--mint);
+      border-color: #46be8f;
+      box-shadow: 0 3px 10px rgba(30, 142, 104, 0.14);
+    }
+    .store-pick-item.add-new {
+      background: var(--butter);
+      border-style: dashed;
+      border-color: #e6be4c;
+      color: var(--butter-deep);
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 560px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 6px 6px 10px 6px;
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom)) 6px;
       z-index: 35;
     }
     .nav-btn {
@@ -188,31 +268,32 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 6px 4px;
-      border-radius: 12px;
+      padding: 7px 4px;
+      border-radius: 14px;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
       position: relative;
     }
-    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .nav-btn.active { color: var(--lavender-deep); background: var(--lavender); }
     .nav-badge {
       position: absolute;
       top: 2px;
       right: 14%;
-      background: var(--danger);
+      background: #e64572;
       color: #fff;
       font-size: 9px;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 999px;
     }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-hdr { text-align: center; font-size: 10px; font-weight: 800; color: var(--muted); padding: 4px 0; }
     .cal-cell {
       min-height: 52px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       background: #fff;
       padding: 4px;
       display: flex;
@@ -220,18 +301,19 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .cal-cell.today { border-color: var(--primary); border-width: 2px; }
-    .cal-cell.leave { background: var(--accent-soft); border-color: #c5d5f7; }
-    .cal-cell.late { background: var(--danger-soft); border-color: #f4b6c2; }
-    .cal-cell.ok { background: #f0f9f2; border-color: #c7e8cf; }
+    .cal-cell.today { border-color: var(--lavender-deep); border-width: 2px; background: #f8f4ff; }
+    .cal-cell.leave { background: var(--sky); border-color: #b7d8fb; }
+    .cal-cell.late { background: var(--rose); border-color: #f7b8cc; }
+    .cal-cell.ok { background: var(--mint); border-color: #b4e8cf; }
     .cal-syms { font-size: 9px; line-height: 1.1; text-align: center; word-break: break-all; }
+
     .list-item {
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--surface-soft);
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #faf8ff;
       border: 1px solid var(--border);
       font-size: 12.5px;
     }
@@ -241,42 +323,45 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #faf8ff;
       border: 1px solid var(--border);
     }
     .toggle {
-      width: 42px;
-      height: 24px;
+      width: 44px;
+      height: 26px;
       border-radius: 999px;
-      background: #cbd5d1;
+      background: #d8d0e8;
       position: relative;
       flex-shrink: 0;
       transition: background 0.15s;
     }
-    .toggle.on { background: var(--primary); }
+    .toggle.on { background: #2fb886; }
     .toggle::after {
       content: "";
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #fff;
       top: 3px;
       left: 3px;
       transition: transform 0.15s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
     }
     .toggle.on::after { transform: translateX(18px); }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 42, 34, 0.45);
+      background: rgba(42, 36, 56, 0.42);
+      backdrop-filter: blur(4px);
       z-index: 60;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
     @media (min-width: 560px) { .modal-backdrop { align-items: center; } }
     .modal-box {
@@ -285,9 +370,9 @@
       max-height: 88vh;
       overflow-y: auto;
       background: #fff;
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(42, 36, 56, 0.22);
     }
     .toast {
       position: fixed;
@@ -295,31 +380,32 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 11px 18px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 800;
       color: #fff;
-      background: var(--primary);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      background: #1e8e68;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
       max-width: 92vw;
       text-align: center;
     }
-    .toast.err { background: var(--danger); }
-    .toast.warn { background: var(--warn); }
-    .toast.info { background: var(--accent); }
-    .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .toast.err { background: #d63563; }
+    .toast.warn { background: #c27c10; }
+    .toast.info { background: #3a6ec8; }
+
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
     .subtab {
-      padding: 6px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
-      background: var(--surface-soft);
+      background: #fff;
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       white-space: nowrap;
     }
-    .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .subtab.active { background: var(--lavender); color: var(--lavender-deep); border-color: #b79ff2; }
   </style>
   <script>
     window.__app_id = "geoattend-prod";
@@ -340,54 +426,50 @@
   <div id="globalErrorBanner" class="err-banner hidden"></div>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- SCREEN 1: ONE-TIME SETUP & LOGIN -->
+  <!-- SCREEN 1: ROLE -> STORE (with Logo + Nickname + Add New for Super Admin) -> PIN -> BUDDY LOGIN -->
   <div id="screen-setup" class="app-shell">
     <div class="topbar">
-      <div>
-        <div class="topbar-title">GeoAttend Enterprise <span class="pill pill-green">v6</span></div>
-        <div class="topbar-sub" id="setupSubtitle">24/7/365 Multi-Branch Medical HRMS</div>
+      <div class="topbar-left">
+        <div class="store-logo" style="background:linear-gradient(135deg,#ffe1ea,#ece3ff);color:#623ea8;">✨</div>
+        <div>
+          <div class="topbar-title">GeoAttend <span class="pill pill-green">v6</span></div>
+          <div class="topbar-sub" id="setupSubtitle">Cheerful 24/7 Medical HRMS</div>
+        </div>
       </div>
       <button type="button" class="pill pill-blue" onclick="toggleLang()" id="langBtnSetup">తెలుగు</button>
     </div>
 
     <div class="main-pad stack">
-      <div class="card">
-        <div class="card-title">1. Select Store / Facility</div>
-        <p class="card-sub">Choose your branch (Name + Landmark).</p>
-        <select id="setupStoreSelect" class="field" onchange="renderSetupRoles()"></select>
-      </div>
-
-      <div class="card">
-        <div class="card-title">2. Select Your Role</div>
-        <p class="card-sub">Disabled roles are locked by Super Admin for this branch.</p>
+      <!-- 1. ROLE SELECTOR -->
+      <div class="card card-pastel-lav">
+        <div class="card-title">1. Role Selector</div>
+        <p class="card-sub">Tap your role to get started.</p>
         <div class="grid2" id="setupRoleButtons"></div>
       </div>
 
-      <div class="card stack">
+      <!-- 2. STORE SELECTOR (Logo + Nickname + Add New for Super Admin) -->
+      <div class="card card-pastel-mint" id="setupStoreCard">
+        <div class="card-title">2. Store Selector</div>
+        <p class="card-sub" id="setupStoreSub">Tap your branch.</p>
+        <div class="store-pick-list" id="setupStorePickList"></div>
+      </div>
+
+      <!-- 3. PIN & SIGN IN -->
+      <div class="card card-pastel-sky stack">
         <div class="card-title">3. Sign In</div>
         <div id="setupAuthFields" class="stack">
           <div id="setupLoginIdWrap">
-            <label class="label">Login ID / Employee Code</label>
-            <input id="setupLoginId" class="field" placeholder="e.g. EMP01 or SUP-01" autocomplete="off" />
+            <label class="label">Name, Phone, or Email</label>
+            <input id="setupLoginId" class="field" placeholder="Full name, phone, or email" autocomplete="off" />
           </div>
           <div>
-            <label class="label" id="setupPinLabel">PIN / Password</label>
+            <label class="label" id="setupPinLabel">PIN</label>
             <input id="setupLoginPin" type="password" inputmode="numeric" class="field" placeholder="Enter your PIN" autocomplete="off" />
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Sign In</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Quick Demo Login Chips</div>
-        <p class="card-sub">Tap any chip to auto-fill credentials (Staff/Leaders only):</p>
-        <div class="row-wrap">
-          <button type="button" class="pill pill-green" onclick="fillDemo('SUPERVISOR','SUP-01','1111')">SUP-01 / 1111</button>
-          <button type="button" class="pill pill-blue" onclick="fillDemo('PARTNER','PTR-01','2222')">PTR-01 / 2222</button>
-          <button type="button" class="pill pill-warn" onclick="fillDemo('MANAGING_PARTNER','MP-01','3333')">MP-01 / 3333</button>
-          <button type="button" class="pill pill-gray" onclick="fillDemo('EMPLOYEE','EMP01','1111')">EMP01 / 1111</button>
-          <button type="button" class="pill pill-gray" onclick="fillDemo('EMPLOYEE','EMP02','2222')">EMP02 / 2222</button>
-          <button type="button" class="pill pill-gray" onclick="fillDemo('EMPLOYEE','EMP03','3333')">EMP03 / 3333</button>
+        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Sign In ✨</button>
+        <div class="row" style="justify-content:center;padding-top:2px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="openBuddyLoginModal()">👥 Buddy Login (Not Saved)</button>
         </div>
       </div>
     </div>
@@ -396,9 +478,12 @@
   <!-- SCREEN 2: EMPLOYEE APP -->
   <div id="screen-employee" class="app-shell hidden">
     <div class="topbar">
-      <div>
-        <div class="topbar-title" id="empTopName">Employee</div>
-        <div class="topbar-sub" id="empTopStore">Store</div>
+      <div class="topbar-left">
+        <div id="empTopLogo"></div>
+        <div style="min-width:0;">
+          <div class="topbar-title" id="empTopName">Employee</div>
+          <div class="topbar-sub" id="empTopStore">Store</div>
+        </div>
       </div>
       <div class="row-wrap">
         <button type="button" class="pill pill-blue" onclick="toggleLang()" id="langBtnEmp">తెలుగు</button>
@@ -407,29 +492,29 @@
     </div>
 
     <main id="emp-tab-home" class="main-pad stack">
-      <div id="empCelebBanner" class="card hidden" style="background:var(--warn-soft);border-color:#f4d6b0;"></div>
+      <div id="empCelebBanner" class="card hidden" style="background:var(--butter);border-color:#f5dd88;"></div>
 
-      <div id="empTaskBubble" class="card hidden" style="background:#f3effb;border-color:#d8c9f5;">
+      <div id="empTaskBubble" class="card hidden" style="background:var(--lavender);border-color:#d6c3fa;">
         <div class="row">
           <div>
-            <div style="font-weight:800;color:#3b1f73;" id="empTaskBubbleTxt">Pending Task(s)</div>
+            <div style="font-weight:800;color:var(--lavender-deep);" id="empTaskBubbleTxt">Pending Task(s)</div>
             <div style="font-size:11px;color:#5a4685;">Tap to view &amp; acknowledge</div>
           </div>
           <button type="button" class="btn btn-sm btn-accent" onclick="switchEmpTab('calendar')">View Tasks</button>
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card card-pastel-mint stack">
         <div class="row">
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted);" id="empLiveDate">Today</div>
-            <div style="font-size:20px;font-weight:900;" id="empLiveClock">--:--</div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);" id="empLiveDate">Today</div>
+            <div style="font-size:22px;font-weight:900;color:var(--text);" id="empLiveClock">--:--</div>
           </div>
           <select id="empShiftSelect" class="field" style="width:auto;min-width:140px;font-weight:700;" onchange="changeEmpShift(this.value)"></select>
         </div>
         <button type="button" id="empPunchBtn" class="big-punch-btn" onclick="onEmpPunchClick()">
           <span id="empPunchBtnTitle">PUNCH IN</span>
-          <span style="font-size:11.5px;font-weight:600;opacity:0.9;" id="empPunchBtnSub">Tap to record attendance</span>
+          <span style="font-size:11.5px;font-weight:600;opacity:0.92;" id="empPunchBtnSub">Tap to record attendance</span>
         </button>
         <div class="grid2">
           <button type="button" class="btn btn-soft btn-sm" id="empHandoverBtn" onclick="openHandoverModal()">📝 Handover Note</button>
@@ -454,20 +539,20 @@
     </main>
 
     <main id="emp-tab-profile" class="main-pad stack hidden">
-      <div class="card">
+      <div class="card card-pastel-sky">
         <div class="card-title">My Profile &amp; Permanent Info</div>
         <div id="empProfileInfo" class="stack" style="font-size:12.5px;"></div>
       </div>
       <div class="card" id="empRankCard">
-        <div class="card-title">Private Monthly Rank &amp; OT <span class="pill pill-gray">🔒 Private</span></div>
+        <div class="card-title">Private Monthly Rank &amp; OT <span class="pill pill-lav">🔒 Private</span></div>
         <div id="empRankBody" style="font-size:12.5px;"></div>
       </div>
       <div class="card" id="empRatingsCard">
-        <div class="card-title">Feedback &amp; Ratings (Read-Only) <span id="empRatingBadges"></span></div>
+        <div class="card-title">Feedback &amp; Ratings <span id="empRatingBadges"></span></div>
         <div id="empRatingsList"></div>
       </div>
       <div class="card" id="empSwapCard">
-        <div class="card-title">Leaves, Shift Swap &amp; One-Way Assign</div>
+        <div class="card-title">Leaves, Shift Swap &amp; Assign</div>
         <div class="grid2" style="margin-bottom:8px;">
           <button type="button" class="btn btn-soft btn-sm" onclick="openLeaveModal()">Apply Leave</button>
           <button type="button" class="btn btn-accent btn-sm" onclick="openSwapModal()">Swap / Assign</button>
@@ -503,9 +588,12 @@
   <!-- SCREEN 3: MANAGEMENT (SUPERVISOR / PARTNER / MANAGING PARTNER / SUPER ADMIN) -->
   <div id="screen-mgr" class="app-shell hidden">
     <div class="topbar">
-      <div>
-        <div class="topbar-title" id="mgrTopName">Dashboard</div>
-        <div class="topbar-sub" id="mgrTopRole">Role</div>
+      <div class="topbar-left">
+        <div id="mgrTopLogo"></div>
+        <div style="min-width:0;">
+          <div class="topbar-title" id="mgrTopName">Dashboard</div>
+          <div class="topbar-sub" id="mgrTopRole">Role</div>
+        </div>
       </div>
       <div class="row-wrap">
         <button type="button" class="pill pill-blue" onclick="toggleLang()" id="langBtnMgr">తెలుగు</button>
@@ -514,17 +602,17 @@
     </div>
 
     <main id="mgr-tab-home" class="main-pad stack">
-      <button type="button" id="mgrActionCard" class="card hidden" style="width:100%;text-align:left;background:var(--danger-soft);border-color:#f4b6c2;" onclick="openActionCenterModal()">
+      <button type="button" id="mgrActionCard" class="card hidden" style="width:100%;text-align:left;background:var(--rose);border-color:#f7b8cc;" onclick="openActionCenterModal()">
         <div class="row">
           <div>
-            <div style="font-weight:900;color:var(--danger);" id="mgrActionTitle">Action Required (0)</div>
-            <div style="font-size:11px;color:#7a1c33;">Overdue tasks, approvals, grievances &amp; compliance alerts</div>
+            <div style="font-weight:900;color:var(--rose-deep);" id="mgrActionTitle">Action Required (0)</div>
+            <div style="font-size:11px;color:#8f1e42;">Overdue tasks, approvals, grievances &amp; alerts</div>
           </div>
           <span class="pill pill-red">Open →</span>
         </div>
       </button>
 
-      <div id="mgrCelebCard" class="card hidden" style="background:var(--warn-soft);border-color:#f4d6b0;">
+      <div id="mgrCelebCard" class="card hidden" style="background:var(--butter);border-color:#f5dd88;">
         <div class="card-title">🎉 Today's Celebrations
           <button type="button" id="mgrCelebHideBtn" class="pill pill-gray" onclick="hideMyCelebCard()">Hide</button>
         </div>
@@ -532,9 +620,9 @@
       </div>
 
       <div class="grid3">
-        <div class="kpi"><div class="kpi-num" id="kpiIn">0</div><div class="kpi-lbl">In / Active</div></div>
-        <div class="kpi"><div class="kpi-num" id="kpiLate">0</div><div class="kpi-lbl">Late</div></div>
-        <div class="kpi"><div class="kpi-num" id="kpiPending">0</div><div class="kpi-lbl">Approvals</div></div>
+        <div class="kpi kpi-mint"><div class="kpi-num" id="kpiIn">0</div><div class="kpi-lbl">In / Active</div></div>
+        <div class="kpi kpi-rose"><div class="kpi-num" id="kpiLate">0</div><div class="kpi-lbl">Late</div></div>
+        <div class="kpi kpi-butter"><div class="kpi-num" id="kpiPending">0</div><div class="kpi-lbl">Approvals</div></div>
       </div>
 
       <div class="card">
@@ -542,12 +630,12 @@
         <div id="mgrLiveList"></div>
       </div>
 
-      <div class="card" id="mgrApprovalsCard">
+      <div class="card card-pastel-peach" id="mgrApprovalsCard">
         <div class="card-title">Pending Approvals</div>
         <div id="mgrApprovalsList"></div>
       </div>
 
-      <div class="card" id="mgrQuickTaskCard">
+      <div class="card card-pastel-lav" id="mgrQuickTaskCard">
         <div class="card-title">Assign Task / Official Intimation</div>
         <form onsubmit="createTask(event)" class="stack">
           <div class="grid2">
@@ -580,23 +668,24 @@
     </main>
 
     <main id="mgr-tab-hr" class="main-pad stack hidden">
-      <div class="card">
+      <div class="card card-pastel-mint">
         <div class="card-title">Staff Directory
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddEmpModal()">+ Add Staff</button>
         </div>
+        <p class="card-sub">Log in with <strong>Name</strong> (default ID), Phone, or Email + PIN.</p>
         <div id="mgrStaffList"></div>
       </div>
 
-      <div class="card" id="mgrLeadersCard">
-        <div class="card-title">Leaders &amp; Supervisors Directory
+      <div class="card card-pastel-sky" id="mgrLeadersCard">
+        <div class="card-title">Leaders &amp; Supervisors
           <button type="button" class="btn btn-accent btn-sm" onclick="openAddLeaderModal()">+ Add Leader</button>
         </div>
-        <p class="card-sub">View exact Login ID &amp; PIN, update phone numbers, or reset compromised PINs.</p>
+        <p class="card-sub">Edit details or reset compromised PINs anytime.</p>
         <div id="mgrLeadersList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Private Monthly Leaderboard <span class="pill pill-gray">Top 3 Badges</span></div>
+        <div class="card-title">Private Monthly Leaderboard <span class="pill pill-warn">Top 3</span></div>
         <div id="mgrLeaderboardList"></div>
       </div>
       <div class="card">
@@ -606,14 +695,14 @@
     </main>
 
     <main id="mgr-tab-finance" class="main-pad stack hidden">
-      <div class="card">
+      <div class="card card-pastel-peach">
         <div class="card-title">Payroll &amp; EPFO PF Accounting</div>
-        <p class="card-sub">24/7/365 Schedule • Base ÷ Days (28–31) • 2 Full / 4 Half Paid Offs • ₹25,000 PF Ceiling</p>
+        <p class="card-sub">24/7/365 • Base ÷ Days (28–31) • 2 Full / 4 Half Paid Offs • ₹25k PF Ceiling</p>
         <div class="row-wrap" style="margin-bottom:10px;">
           <input type="month" id="finMonth" class="field" style="width:auto;font-weight:700;" onchange="renderFinance()" />
           <button type="button" class="btn btn-primary btn-sm" onclick="renderFinance()">Calculate</button>
           <button type="button" class="btn btn-warn btn-sm" id="finLockBtn" onclick="toggleLockMonth()">Lock Month</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="exportPayrollCSV()">CSV Export</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="exportPayrollCSV()">CSV</button>
         </div>
         <div id="finSummary" class="grid2" style="margin-bottom:10px;"></div>
         <div id="finList"></div>
@@ -624,28 +713,29 @@
       <div class="subtabs">
         <button type="button" class="subtab active" onclick="switchMasterSub('stores', this)">Stores</button>
         <button type="button" class="subtab" onclick="switchMasterSub('shifts', this)">Shifts</button>
-        <button type="button" class="subtab" onclick="switchMasterSub('compliance', this)">Compliance &amp; AMC</button>
+        <button type="button" class="subtab" onclick="switchMasterSub('compliance', this)">Compliance</button>
         <button type="button" class="subtab" onclick="switchMasterSub('doctors', this)">Consultants</button>
         <button type="button" class="subtab" onclick="switchMasterSub('security', this)">Security &amp; PIN</button>
-        <button type="button" class="subtab" onclick="switchMasterSub('flags', this)">Feature Toggles</button>
+        <button type="button" class="subtab" onclick="switchMasterSub('flags', this)">Toggles</button>
       </div>
 
-      <div id="msub-stores" class="card stack">
-        <div class="card-title">Stores &amp; Role Toggles
+      <div id="msub-stores" class="card card-pastel-mint stack">
+        <div class="card-title">Stores, Nicknames &amp; Logos
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddStoreModal()">+ Add Store</button>
         </div>
+        <p class="card-sub">Give each store a short nickname (e.g. <strong>SHH</strong>) and logo/emoji for instant recognition.</p>
         <div id="storesMasterList"></div>
       </div>
 
       <div id="msub-shifts" class="card stack hidden">
-        <div class="card-title">Shifts Master (Split 2 → 3 Shifts Anytime)
+        <div class="card-title">Shifts Master
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddShiftModal()">+ Add Shift</button>
         </div>
         <div id="shiftsMasterList"></div>
       </div>
 
       <div id="msub-compliance" class="card stack hidden">
-        <div class="card-title">Compliance, Bills &amp; AMC Master
+        <div class="card-title">Compliance, Bills &amp; AMC
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddCompModal()">+ Add Item</button>
         </div>
         <p class="card-sub">Alerts: Monthly 7d • Multi-Month 14d • Annual 30d • Bi/Multi-Annual 60d ahead.</p>
@@ -653,11 +743,11 @@
       </div>
 
       <div id="msub-doctors" class="card stack hidden">
-        <div class="card-title">Consultant Doctors Master (Future-Ready)</div>
+        <div class="card-title">Consultant Doctors Master</div>
         <div id="doctorsMasterBody"></div>
       </div>
 
-      <div id="msub-security" class="card stack hidden">
+      <div id="msub-security" class="card card-pastel-peach stack hidden">
         <div class="card-title">Super Admin PIN &amp; Security</div>
         <p class="card-sub">Change your Super Admin PIN immediately if compromised. Syncs live to Firebase.</p>
         <form onsubmit="changeSuperAdminPin(event)" class="stack">
@@ -678,10 +768,10 @@
       </div>
 
       <div id="msub-flags" class="card stack hidden">
-        <div class="card-title">Master Feature Control Center</div>
+        <div class="card-title">Master Feature Toggles</div>
         <div class="grid2">
           <button type="button" class="btn btn-primary btn-sm" onclick="setAllFlags(true)">Enable All</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="setMinimalFlags()">Minimal Punch-Only</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="setMinimalFlags()">Minimal Mode</button>
         </div>
         <div id="flagsMasterList" class="stack"></div>
       </div>
@@ -690,7 +780,7 @@
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" id="mnav-home" onclick="switchMgrTab('home')">🏠<span>Home</span></button>
       <button type="button" class="nav-btn" id="mnav-calendar" onclick="switchMgrTab('calendar')">📅<span>Calendar</span></button>
-      <button type="button" class="nav-btn" id="mnav-hr" onclick="switchMgrTab('hr')">👥<span>Staff HR</span></button>
+      <button type="button" class="nav-btn" id="mnav-hr" onclick="switchMgrTab('hr')">👥<span>HR</span></button>
       <button type="button" class="nav-btn" id="mnav-finance" onclick="switchMgrTab('finance')">💰<span>Finance</span></button>
       <button type="button" class="nav-btn" id="mnav-masters" onclick="switchMgrTab('masters')">⚙️<span>Masters</span></button>
     </nav>
@@ -714,8 +804,19 @@
     var STORAGE_KEY = 'geoattend_v6_state_v1';
     var SESSION_KEY = 'geoattend_v6_session_local';
     var DEFAULT_ADMIN_PIN = '9189';
+    var ADD_NEW_STORE_VAL = '__ADD_NEW_STORE__';
     var state = null;
     var currentLang = 'en';
+    var selectedStoreId = '';
+
+    var PASTEL_SWATCHES = [
+      { bg: '#d8f5e7', fg: '#1e7a56', name: 'Mint' },
+      { bg: '#dceeff', fg: '#2563a8', name: 'Sky' },
+      { bg: '#ece3ff', fg: '#623ea8', name: 'Lavender' },
+      { bg: '#ffe8d6', fg: '#b8561e', name: 'Peach' },
+      { bg: '#fff4cc', fg: '#9c6b08', name: 'Butter' },
+      { bg: '#ffe1ea', fg: '#be2656', name: 'Rose' }
+    ];
 
     function todayISO() {
       var d = new Date();
@@ -744,8 +845,33 @@
     }
     function flagOn(k) { return !!(state && state.flags && state.flags[k]); }
 
+    function makeStoreNick(name) {
+      var words = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return 'STR';
+      if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+      return words.slice(0, 4).map(function(w) { return w[0]; }).join('').toUpperCase();
+    }
+
+    function renderStoreLogoHtml(store, sizeClass) {
+      var cls = 'store-logo' + (sizeClass ? ' ' + sizeClass : '');
+      if (!store) {
+        return '<div class="' + cls + '" style="background:#ece3ff;color:#623ea8;">✨</div>';
+      }
+      var bg = store.bgColor || '#d8f5e7';
+      var fg = store.fgColor || '#1e7a56';
+      var logo = String(store.logo || '').trim();
+      var nick = store.nickname || makeStoreNick(store.name);
+      if (logo && /^https?:\/\//i.test(logo)) {
+        return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';"><img src="' + esc(logo) + '" alt="' + esc(nick) + '" onerror="this.remove();this.parentNode.textContent=\'' + esc(nick.slice(0, 4)) + '\'" /></div>';
+      }
+      if (logo) {
+        return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';font-size:' + (sizeClass ? '15px' : '18px') + ';">' + esc(logo) + '</div>';
+      }
+      return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';">' + esc(nick.slice(0, 4)) + '</div>';
+    }
+
     function defaultSession() {
-      return { loggedIn: false, role: null, storeId: 'STORE_MAIN', empId: null, leaderId: null };
+      return { loggedIn: false, role: null, storeId: '', empId: null, leaderId: null };
     }
 
     function defaultState() {
@@ -788,163 +914,5 @@
         lockedMonths: {},
         leaderCelebHidden: {},
         stores: [
-          { id: 'STORE_MAIN', name: 'Main Clinic & Diagnostics', landmark: 'Main Road, Avanigadda', lat: 16.0215, lng: 80.9195, radius: 60, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } },
-          { id: 'STORE_PHARM', name: 'Pharmacy Branch 2', landmark: 'Beside Bus Stand, Avanigadda', lat: 16.0242, lng: 80.9220, radius: 60, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } }
-        ],
-        shifts: [
-          { id: 'SHF_DAY', name: 'Day Shift', start: '10:00', end: '20:00', overnight: false },
-          { id: 'SHF_NIGHT', name: 'Night Shift', start: '20:00', end: '10:00', overnight: true },
-          { id: 'SHF_NOON', name: 'Noon Shift', start: '13:00', end: '21:00', overnight: false }
-        ],
-        leaders: [
-          { id: 'LDR_SUP1', role: 'SUPERVISOR', code: 'SUP-01', pin: '1111', name: 'G. Ramesh Kumar', phone: '9849000101', stores: ['STORE_MAIN'], active: true },
-          { id: 'LDR_PTR1', role: 'PARTNER', code: 'PTR-01', pin: '2222', name: 'Dr. S. Kavitha', phone: '9849000102', stores: ['STORE_MAIN', 'STORE_PHARM'], active: true },
-          { id: 'LDR_MP1', role: 'MANAGING_PARTNER', code: 'MP-01', pin: '3333', name: 'Dr. M. Prasad', phone: '9849000103', stores: ['ALL'], active: true }
-        ],
-        employees: [
-          { id: 'EMP01', code: 'EMP01', pin: '1111', name: 'K. Anitha Reddy', designation: 'Staff Nurse', phone: '9849010101', vehicle: 'AP16 CD 4521', stores: ['STORE_MAIN', 'STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 24000, pfActive: true, uan: '101234567890', joiningDate: '2024-' + td.slice(5), dob: mmdd, anniversary: '14-02-2021', active: true, settled: false },
-          { id: 'EMP02', code: 'EMP02', pin: '2222', name: 'P. Venkatesh', designation: 'Pharmacist', phone: '9849020202', vehicle: 'AP16 EF 9012', stores: ['STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 28000, pfActive: true, uan: '101234567891', joiningDate: '2025-' + td.slice(5), dob: '05-06-1994', anniversary: '', active: true, settled: false },
-          { id: 'EMP03', code: 'EMP03', pin: '3333', name: 'M. Lakshmi', designation: 'Lab Technician', phone: '9849030303', vehicle: '', stores: ['STORE_MAIN'], shiftId: 'SHF_NIGHT', baseSalary: 21000, pfActive: false, uan: '', joiningDate: '2023-04-10', dob: mmdd, anniversary: mmdd, active: true, settled: false }
-        ],
-        doctors: [
-          { id: 'DOC1', name: 'Dr. N. Subba Rao', specialty: 'Orthopaedics', phone: '9849099001', schedule: 'Mon/Wed/Fri 10–1' }
-        ],
-        logs: [
-          { id: 'LOG1', empId: 'EMP01', empName: 'K. Anitha Reddy', storeId: 'STORE_MAIN', shiftId: 'SHF_DAY', shiftName: 'Day Shift', shiftDate: td, inTs: new Date(td + 'T09:58:00').getTime(), outTs: null, isLate: false, graceLate: false, lateBeyondGraceMins: 0, earlyExitMins: 0, extraHours: 0, night2pmReliefOff: false, otHalfDayNight: false, emergencyRecall: false, erReason: '', erApproved: false, symbols: '👍' },
-          { id: 'LOG2', empId: 'EMP02', empName: 'P. Venkatesh', storeId: 'STORE_PHARM', shiftId: 'SHF_DAY', shiftName: 'Day Shift', shiftDate: td, inTs: new Date(td + 'T10:25:00').getTime(), outTs: null, isLate: true, graceLate: false, lateBeyondGraceMins: 10, earlyExitMins: 0, extraHours: 0, night2pmReliefOff: false, otHalfDayNight: false, emergencyRecall: false, erReason: '', erApproved: false, symbols: '👎🏾' }
-        ],
-        leaves: [],
-        swaps: [
-          { id: 'SWP1', mode: 'SWAP', fromEmpId: 'EMP01', fromName: 'K. Anitha Reddy', toEmpId: 'EMP03', toName: 'M. Lakshmi', dateA: td, shiftA: 'Day Shift', dateB: futureDate(1), shiftB: 'Night Shift', peerAccepted: false, supApproved: false, status: 'Awaiting Peer' }
-        ],
-        handovers: [
-          { id: 'HND1', empId: 'EMP01', empName: 'K. Anitha Reddy', area: 'OT', target: 'Night Shift Team', date: td, shift: 'Night Shift', note: 'Fumigation scheduled in OT2 after 11:00 PM.' }
-        ],
-        tasks: [
-          { id: 'TSK1', type: 'Task', title: 'Check crash-cart & oxygen cylinder pressure', assigneeId: 'EMP01', assigneeName: 'K. Anitha Reddy', assignerId: 'LDR_SUP1', assignerName: 'G. Ramesh Kumar', assignerRole: 'SUPERVISOR', dueDate: td, dueTime: '19:00', assignedTs: Date.now() - 86400000 * 2, completedTs: null, status: 'Pending' }
-        ],
-        ratings: [
-          { id: 'RAT1', empId: 'EMP01', symbol: '⭐️', source: 'Patient', note: 'Very compassionate night care.', byName: 'Dr. M. Prasad', ts: Date.now() - 86400000 * 3 }
-        ],
-        grievances: [],
-        compliance: [
-          { id: 'CMP1', name: 'Pharmacy Drug License', type: 'License', dueDate: futureDate(18), recurrence: 'Annual', owner: 'P. Venkatesh', amount: '₹4,500', status: 'Pending' },
-          { id: 'CMP2', name: 'Elevator / Lift AMC', type: 'AMC', dueDate: futureDate(45), recurrence: 'Bi-Annual / Multi-Annual', owner: 'G. Ramesh Kumar', amount: '₹18,000', status: 'Pending' },
-          { id: 'CMP3', name: 'Hospital Electricity Bill', type: 'Bill', dueDate: futureDate(5), recurrence: 'Monthly', owner: 'Accounts Desk', amount: '₹24,200', status: 'Pending' },
-          { id: 'CMP4', name: 'Generator Filter Service', type: 'AMC', dueDate: futureDate(10), recurrence: 'Multi-Month', owner: 'G. Ramesh Kumar', amount: '₹6,000', status: 'Pending' }
-        ]
-      };
-    }
-
-    function saveSessionLocal() {
-      try { localStorage.setItem(SESSION_KEY, JSON.stringify(state.setup)); } catch (e) {}
-    }
-    function loadSessionLocal() {
-      try {
-        var raw = localStorage.getItem(SESSION_KEY);
-        if (raw) {
-          var s = JSON.parse(raw);
-          if (s && typeof s === 'object') return s;
-        }
-      } catch (e) {}
-      return defaultSession();
-    }
-
-    var db = null;
-    var cloudRef = null;
-    var isSyncingFromCloud = false;
-
-    function initCloudSync() {
-      if (!window.__firebase_config || typeof firebase === 'undefined') return;
-      try {
-        var cfg = typeof window.__firebase_config === 'string'
-          ? JSON.parse(window.__firebase_config)
-          : window.__firebase_config;
-        if (!firebase.apps.length) firebase.initializeApp(cfg);
-        db = firebase.firestore();
-        var appId = window.__app_id || 'geoattend-prod';
-        cloudRef = db.collection('apps').doc(appId);
-
-        firebase.auth().signInAnonymously().then(function() {
-          cloudRef.onSnapshot(function(snap) {
-            if (!snap.exists) {
-              var initCopy = JSON.parse(JSON.stringify(state));
-              delete initCopy.setup;
-              cloudRef.set({ json: JSON.stringify(initCopy), updatedAt: Date.now() });
-              return;
-            }
-            var data = snap.data();
-            if (!data || !data.json) return;
-            isSyncingFromCloud = true;
-            try {
-              var mySession = state.setup || loadSessionLocal();
-              var incoming = JSON.parse(data.json);
-              if (incoming && incoming.stores) {
-                if (!incoming.superAdminPin) incoming.superAdminPin = DEFAULT_ADMIN_PIN;
-                incoming.setup = mySession;
-                state = incoming;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                routeApp();
-              }
-            } catch (err) {}
-            isSyncingFromCloud = false;
-          }, function(err) {
-            showToast('Cloud sync warning: ' + err.message, 'warn');
-          });
-        }).catch(function(err) {
-          showToast('Firebase Auth needed (enable Anonymous Auth): ' + err.message, 'warn');
-        });
-      } catch (e) {
-        showToast('Firebase init error: ' + e.message, 'err');
-      }
-    }
-
-    function loadState() {
-      try {
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) { state = JSON.parse(raw); }
-      } catch (e) {}
-      if (!state || !state.stores) { state = defaultState(); }
-      if (!state.superAdminPin) state.superAdminPin = DEFAULT_ADMIN_PIN;
-      if (!Array.isArray(state.leaders)) state.leaders = defaultState().leaders;
-      // Always restore THIS device's own login session
-      state.setup = loadSessionLocal();
-      initCloudSync();
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      if (cloudRef && !isSyncingFromCloud) {
-        try {
-          var copy = JSON.parse(JSON.stringify(state));
-          delete copy.setup; // Never overwrite other phones' login sessions
-          cloudRef.set({ json: JSON.stringify(copy), updatedAt: Date.now() }, { merge: true })
-            .catch(function(err) { showToast('Save failed: ' + err.message, 'err'); });
-        } catch (err) {}
-      }
-    }
-
-    // ---- LANGUAGE TOGGLE (EN / TE) ----
-    function toggleLang() {
-      currentLang = currentLang === 'en' ? 'te' : 'en';
-      var lbl = currentLang === 'en' ? 'తెలుగు' : 'English';
-      ['langBtnSetup', 'langBtnEmp', 'langBtnMgr'].forEach(function(id) {
-        var el = document.getElementById(id); if (el) el.textContent = lbl;
-      });
-      var sub = document.getElementById('setupSubtitle');
-      if (sub) sub.textContent = currentLang === 'en' ? '24/7/365 Multi-Branch Medical HRMS' : '24/7/365 మల్టీ-బ్రాంచ్ మెడికల్ HRMS';
-    }
-
-    // ---- SETUP & LOGIN ----
-    var selectedRole = 'EMPLOYEE';
-    function renderSetup() {
-      var sel = document.getElementById('setupStoreSelect');
-      sel.innerHTML = state.stores.map(function(s) {
-        return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' — ' + esc(s.landmark) + '</option>';
-      }).join('');
-      if (state.setup.storeId && state.stores.some(function(s) { return s.id === state.setup.storeId; })) {
-        sel.value = state.setup.storeId;
-      }
-      renderSetupRoles();
-    }
-    function isRoleEnabledForStore(role,
+          { id: 'STORE_MAIN', name: 'Sree Havisha Hospital', nickname: 'SHH', logo: '🏥', bgColor: '#d8f5e7', fgColor: '#1e7a56', landmark: 'Main Road, Avanigadda', lat: 16.0215, lng: 80.9195, radius: 60, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } },
+          { id: 'STORE_PHARM', name: 'Pharmacy Branch 2', nickname: 'PB2', logo: '💊', bg
