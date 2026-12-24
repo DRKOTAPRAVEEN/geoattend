@@ -719,4 +719,1122 @@
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddEmpModal()">+ Add Staff</button>
         </div>
         <p class="card-sub">Log in with <strong>Name</strong> (default ID), Phone, or Email + PIN.</p>
-        <div id="mgrStaffList
+        <div id="mgrStaffList"></div>
+      </div>
+
+      <div class="card card-pastel-sky" id="mgrLeadersCard">
+        <div class="card-title">Leaders &amp; Supervisors
+          <button type="button" class="btn btn-accent btn-sm" id="btnAddLeader" onclick="openAddLeaderModal()">+ Add Leader</button>
+        </div>
+        <p class="card-sub">You can only add or edit roles lower than your own.</p>
+        <div id="mgrLeadersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Private Monthly Leaderboard <span class="pill pill-warn">Top 3</span></div>
+        <div id="mgrLeaderboardList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Grievance &amp; Concern Inbox</div>
+        <div id="mgrGrievInbox"></div>
+      </div>
+    </main>
+
+    <main id="mgr-tab-finance" class="main-pad stack hidden">
+      <div class="card card-pastel-peach">
+        <div class="card-title">Payroll &amp; EPFO PF Accounting</div>
+        <p class="card-sub">24/7/365 • Base ÷ Days (28–31) • 2 Full / 4 Half Paid Offs • ₹25k PF Ceiling</p>
+        <div class="row-wrap" style="margin-bottom:10px;">
+          <input type="month" id="finMonth" class="field" style="width:auto;font-weight:700;" onchange="renderFinance()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="renderFinance()">Calculate</button>
+          <button type="button" class="btn btn-warn btn-sm" id="finLockBtn" onclick="toggleLockMonth()">Lock Month</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="exportPayrollCSV()">CSV</button>
+        </div>
+        <div id="finSummary" class="grid2" style="margin-bottom:10px;"></div>
+        <div id="finList"></div>
+      </div>
+    </main>
+
+    <main id="mgr-tab-masters" class="main-pad stack hidden">
+      <div class="subtabs">
+        <button type="button" class="subtab active" data-msub="stores">Stores</button>
+        <button type="button" class="subtab" data-msub="shifts">Shifts</button>
+        <button type="button" class="subtab" data-msub="compliance">Compliance</button>
+        <button type="button" class="subtab" data-msub="doctors">Consultants</button>
+        <button type="button" class="subtab" data-msub="security">Security &amp; PIN</button>
+        <button type="button" class="subtab" data-msub="flags">Toggles</button>
+      </div>
+
+      <div id="msub-stores" class="card card-pastel-mint stack">
+        <div class="card-title">Stores, Nicknames &amp; Logos
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddStoreModal()">+ Add Store</button>
+        </div>
+        <p class="card-sub">Toggle a store OFF to hide it from login &amp; staff selection.</p>
+        <div id="storesMasterList"></div>
+      </div>
+
+      <div id="msub-shifts" class="card stack hidden">
+        <div class="card-title">Shifts Master
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddShiftModal()">+ Add Shift</button>
+        </div>
+        <div id="shiftsMasterList"></div>
+      </div>
+
+      <div id="msub-compliance" class="card stack hidden">
+        <div class="card-title">Compliance, Bills &amp; AMC
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddCompModal()">+ Add Item</button>
+        </div>
+        <p class="card-sub">Alerts: Monthly 7d • Multi-Month 14d • Annual 30d • Bi/Multi-Annual 60d ahead.</p>
+        <div id="compMasterList"></div>
+      </div>
+
+      <div id="msub-doctors" class="card stack hidden">
+        <div class="card-title">Consultant Doctors Master</div>
+        <div id="doctorsMasterBody"></div>
+      </div>
+
+      <div id="msub-security" class="card card-pastel-peach stack hidden">
+        <div class="card-title">Super Admin PIN &amp; Security</div>
+        <p class="card-sub">Change your Super Admin PIN immediately if compromised. Syncs live to Firebase.</p>
+        <form onsubmit="changeSuperAdminPin(event)" class="stack">
+          <div>
+            <label class="label">Current Super Admin PIN</label>
+            <input id="secOldPin" type="password" inputmode="numeric" class="field" required placeholder="Enter current PIN" />
+          </div>
+          <div>
+            <label class="label">New Super Admin PIN (4–8 digits)</label>
+            <input id="secNewPin" type="password" inputmode="numeric" class="field" required placeholder="Enter new PIN" />
+          </div>
+          <div>
+            <label class="label">Confirm New PIN</label>
+            <input id="secConfirmPin" type="password" inputmode="numeric" class="field" required placeholder="Re-enter new PIN" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Update Super Admin PIN</button>
+        </form>
+      </div>
+
+      <div id="msub-flags" class="card stack hidden">
+        <div class="card-title">Master Feature Toggles</div>
+        <div class="grid2">
+          <button type="button" class="btn btn-primary btn-sm" onclick="setAllFlags(true)">Enable All</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="setMinimalFlags()">Minimal Mode</button>
+        </div>
+        <div id="flagsMasterList" class="stack"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script>
+    window.onerror = function(msg, src, line) {
+      var b = document.getElementById('globalErrorBanner');
+      if (b) {
+        b.textContent = 'App Error: ' + msg + ' (Line ' + line + ')';
+        b.classList.remove('hidden');
+      }
+      return false;
+    };
+
+    // Global delegated click listener for guaranteed desktop mouse tab clicks
+    document.addEventListener('click', function(ev) {
+      var mgrBtn = ev.target.closest ? ev.target.closest('[data-mgrtab]') : null;
+      if (mgrBtn) {
+        ev.preventDefault();
+        switchMgrTab(mgrBtn.getAttribute('data-mgrtab'));
+        return;
+      }
+      var empBtn = ev.target.closest ? ev.target.closest('[data-emptab]') : null;
+      if (empBtn) {
+        ev.preventDefault();
+        switchEmpTab(empBtn.getAttribute('data-emptab'));
+        return;
+      }
+      var subBtn = ev.target.closest ? ev.target.closest('[data-msub]') : null;
+      if (subBtn) {
+        ev.preventDefault();
+        switchMasterSub(subBtn.getAttribute('data-msub'), subBtn);
+        return;
+      }
+    });
+
+    var STORAGE_KEY = 'geoattend_v6_state_v1';
+    var SESSION_KEY = 'geoattend_v6_session_local';
+    var DEFAULT_ADMIN_PIN = '9189';
+    var ADD_NEW_STORE_VAL = '__ADD_NEW_STORE__';
+    var state = null;
+    var currentLang = 'en';
+    var selectedStoreId = '';
+    var activeStoreViewId = null;
+
+    var ROLE_RANK = { EMPLOYEE: 1, SUPERVISOR: 2, PARTNER: 3, MANAGING_PARTNER: 4, SUPER_ADMIN: 5 };
+    function getCurrentRank() { return ROLE_RANK[state.setup.role] || 0; }
+    function canEditRole(targetRole) {
+      var myRank = getCurrentRank();
+      if (myRank === ROLE_RANK.SUPER_ADMIN) return true;
+      return myRank > (ROLE_RANK[targetRole] || 99);
+    }
+
+    var PASTEL_SWATCHES = [
+      { bg: '#d8f5e7', fg: '#1e7a56', name: 'Mint' },
+      { bg: '#dceeff', fg: '#2563a8', name: 'Sky' },
+      { bg: '#ece3ff', fg: '#623ea8', name: 'Lavender' },
+      { bg: '#ffe8d6', fg: '#b8561e', name: 'Peach' },
+      { bg: '#fff4cc', fg: '#9c6b08', name: 'Butter' },
+      { bg: '#ffe1ea', fg: '#be2656', name: 'Rose' }
+    ];
+
+    function todayISO() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function thisMonthISO() { return todayISO().slice(0, 7); }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function showToast(msg, kind) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast' + (kind ? ' ' + kind : '');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 3200);
+    }
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.getElementById('modalBox').innerHTML = '';
+    }
+    function flagOn(k) { return !!(state && state.flags && state.flags[k]); }
+
+    function makeStoreNick(name) {
+      var words = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return 'STR';
+      if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+      return words.slice(0, 4).map(function(w) { return w[0]; }).join('').toUpperCase();
+    }
+    function isStoreEnabled(s) { return !!s && s.enabled !== false; }
+
+    function getPermittedStores() {
+      var role = state.setup.role;
+      if (role === 'SUPER_ADMIN') return state.stores || [];
+      var ldr = state.leaders.find(function(l) { return l.id === state.setup.leaderId; });
+      return (state.stores || []).filter(function(s) {
+        if (!isStoreEnabled(s)) return false;
+        if (!isRoleEnabledForStore(role, s.id)) return false;
+        if (!ldr || !Array.isArray(ldr.stores) || ldr.stores.indexOf('ALL') !== -1) return true;
+        return ldr.stores.indexOf(s.id) !== -1;
+      });
+    }
+
+    function renderStoreLogoHtml(store, sizeClass) {
+      var cls = 'store-logo' + (sizeClass ? ' ' + sizeClass : '');
+      if (!store) return '<div class="' + cls + '" style="background:#ece3ff;color:#623ea8;">✨</div>';
+      var bg = store.bgColor || '#d8f5e7';
+      var fg = store.fgColor || '#1e7a56';
+      var logo = String(store.logo || '').trim();
+      var nick = store.nickname || makeStoreNick(store.name);
+      if (logo && /^https?:\/\//i.test(logo)) {
+        return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';"><img src="' + esc(logo) + '" alt="' + esc(nick) + '" onerror="this.remove();this.parentNode.textContent=\'' + esc(nick.slice(0, 4)) + '\'" /></div>';
+      }
+      if (logo) {
+        return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';font-size:' + (sizeClass ? '15px' : '18px') + ';">' + esc(logo) + '</div>';
+      }
+      return '<div class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + ';">' + esc(nick.slice(0, 4)) + '</div>';
+    }
+
+    function defaultSession() {
+      return { loggedIn: false, role: null, storeId: '', empId: null, leaderId: null };
+    }
+
+    function defaultState() {
+      var td = todayISO();
+      var mmdd = td.slice(8, 10) + '-' + td.slice(5, 7);
+      var futureDate = function(days) {
+        var d = new Date(); d.setDate(d.getDate() + days);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      };
+      return {
+        superAdminPin: DEFAULT_ADMIN_PIN,
+        setup: defaultSession(),
+        flags: {
+          gpsGeofence: true, selfieCapture: true, wallQrBackup: true, buddyPunch: true,
+          emergencyRecall: true, shiftSwap: true, handoverNotes: true, taskModule: true,
+          celebrationsModule: true, supervisorCelebrationsVisible: true, employeeRatings: true,
+          allowSupervisorRatings: false, autoAttendanceSymbols: true, monthlyRanking: true,
+          grievanceDesk: true, confidentialGrievance: true, complianceMaster: true,
+          epfoPf: true, payrollLock: true, whatsappAppreciation: true,
+          consultantDoctorsModule: false, globalManagingPartner: true, globalPartner: true, globalSupervisor: true
+        },
+        pfConfig: { ceiling: 25000, empRate: 0.12, epsRate: 0.0833, erEpfRate: 0.0417 },
+        lockedMonths: {},
+        leaderCelebHidden: {},
+        stores: [
+          { id: 'STORE_MAIN', name: 'Sree Havisha Hospital', nickname: 'SHH', logo: '🏥', bgColor: '#d8f5e7', fgColor: '#1e7a56', landmark: 'Main Road, Avanigadda', lat: 16.0215, lng: 80.9195, radius: 60, enabled: true, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } },
+          { id: 'STORE_PHARM', name: 'Pharmacy Branch 2', nickname: 'PB2', logo: '💊', bgColor: '#dceeff', fgColor: '#2563a8', landmark: 'Beside Bus Stand, Avanigadda', lat: 16.0242, lng: 80.9220, radius: 60, enabled: true, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } }
+        ],
+        shifts: [
+          { id: 'SHF_DAY', name: 'Day Shift', start: '10:00', end: '20:00', overnight: false },
+          { id: 'SHF_NIGHT', name: 'Night Shift', start: '20:00', end: '10:00', overnight: true },
+          { id: 'SHF_NOON', name: 'Noon Shift', start: '13:00', end: '21:00', overnight: false }
+        ],
+        leaders: [
+          { id: 'LDR_SUP1', role: 'SUPERVISOR', code: 'G. Ramesh Kumar', email: '', pin: '1111', name: 'G. Ramesh Kumar', phone: '9849000101', stores: ['STORE_MAIN'], active: true },
+          { id: 'LDR_PTR1', role: 'PARTNER', code: 'Dr. S. Kavitha', email: '', pin: '2222', name: 'Dr. S. Kavitha', phone: '9849000102', stores: ['STORE_MAIN', 'STORE_PHARM'], active: true },
+          { id: 'LDR_MP1', role: 'MANAGING_PARTNER', code: 'Dr. M. Prasad', email: '', pin: '3333', name: 'Dr. M. Prasad', phone: '9849000103', stores: ['ALL'], active: true }
+        ],
+        employees: [
+          { id: 'EMP01', code: 'K. Anitha Reddy', email: '', pin: '1111', name: 'K. Anitha Reddy', designation: 'Staff Nurse', phone: '9849010101', vehicle: 'AP16 CD 4521', stores: ['STORE_MAIN', 'STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 24000, pfActive: true, uan: '101234567890', joiningDate: '2024-' + td.slice(5), dob: mmdd, anniversary: '14-02-2021', active: true, settled: false },
+          { id: 'EMP02', code: 'P. Venkatesh', email: '', pin: '2222', name: 'P. Venkatesh', designation: 'Pharmacist', phone: '9849020202', vehicle: 'AP16 EF 9012', stores: ['STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 28000, pfActive: true, uan: '101234567891', joiningDate: '2025-' + td.slice(5), dob: '05-06-1994', anniversary: '', active: true, settled: false },
+          { id: 'EMP03', code: 'M. Lakshmi', email: '', pin: '3333', name: 'M. Lakshmi', designation: 'Lab Technician', phone: '9849030303', vehicle: '', stores: ['STORE_MAIN'], shiftId: 'SHF_NIGHT', baseSalary: 21000, pfActive: false, uan: '', joiningDate: '2023-04-10', dob: mmdd, anniversary: mmdd, active: true, settled: false }
+        ],
+        doctors: [
+          { id: 'DOC1', name: 'Dr. N. Subba Rao', specialty: 'Orthopaedics', phone: '9849099001', schedule: 'Mon/Wed/Fri 10–1' }
+        ],
+        logs: [], leaves: [], swaps: [], handovers: [], tasks: [], ratings: [], grievances: [],
+        compliance: [
+          { id: 'CMP1', name: 'Pharmacy Drug License', type: 'License', dueDate: futureDate(18), recurrence: 'Annual', owner: 'P. Venkatesh', amount: '₹4,500', status: 'Pending' },
+          { id: 'CMP2', name: 'Elevator / Lift AMC', type: 'AMC', dueDate: futureDate(45), recurrence: 'Bi-Annual / Multi-Annual', owner: 'G. Ramesh Kumar', amount: '₹18,000', status: 'Pending' },
+          { id: 'CMP3', name: 'Hospital Electricity Bill', type: 'Bill', dueDate: futureDate(5), recurrence: 'Monthly', owner: 'Accounts Desk', amount: '₹24,200', status: 'Pending' },
+          { id: 'CMP4', name: 'Generator Filter Service', type: 'AMC', dueDate: futureDate(10), recurrence: 'Multi-Month', owner: 'G. Ramesh Kumar', amount: '₹6,000', status: 'Pending' }
+        ]
+      };
+    }
+
+    function saveSessionLocal() { try { localStorage.setItem(SESSION_KEY, JSON.stringify(state.setup)); } catch (e) {} }
+    function loadSessionLocal() {
+      try {
+        var raw = localStorage.getItem(SESSION_KEY);
+        if (raw) { var s = JSON.parse(raw); if (s && typeof s === 'object') return s; }
+      } catch (e) {}
+      return defaultSession();
+    }
+
+    var db = null, cloudRef = null, isSyncingFromCloud = false;
+    function initCloudSync() {
+      if (!window.__firebase_config || typeof firebase === 'undefined') return;
+      try {
+        var cfg = typeof window.__firebase_config === 'string' ? JSON.parse(window.__firebase_config) : window.__firebase_config;
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        cloudRef = db.collection('apps').doc(window.__app_id || 'geoattend-prod');
+
+        firebase.auth().signInAnonymously().then(function() {
+          cloudRef.onSnapshot(function(snap) {
+            if (!snap.exists) {
+              var initCopy = JSON.parse(JSON.stringify(state));
+              delete initCopy.setup;
+              cloudRef.set({ json: JSON.stringify(initCopy), updatedAt: Date.now() });
+              return;
+            }
+            var data = snap.data();
+            if (!data || !data.json) return;
+            isSyncingFromCloud = true;
+            try {
+              var mySession = state.setup || loadSessionLocal();
+              var incoming = JSON.parse(data.json);
+              if (incoming && Array.isArray(incoming.stores)) {
+                if (!incoming.superAdminPin) incoming.superAdminPin = DEFAULT_ADMIN_PIN;
+                incoming.setup = mySession;
+                state = incoming;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                if (!state.setup.loggedIn) renderSetup();
+              }
+            } catch (err) {}
+            isSyncingFromCloud = false;
+          }, function(err) {
+            showToast('Cloud sync warning: ' + err.message, 'warn');
+          });
+        }).catch(function(err) {
+          showToast('Firebase Auth needed (enable Anonymous Auth): ' + err.message, 'warn');
+        });
+      } catch (e) {
+        showToast('Firebase init error: ' + e.message, 'err');
+      }
+    }
+
+    function loadState() {
+      try { var raw = localStorage.getItem(STORAGE_KEY); if (raw) state = JSON.parse(raw); } catch (e) {}
+      if (!state || !Array.isArray(state.stores)) state = defaultState();
+      if (!state.superAdminPin) state.superAdminPin = DEFAULT_ADMIN_PIN;
+      if (!Array.isArray(state.leaders)) state.leaders = defaultState().leaders;
+      state.setup = loadSessionLocal();
+      initCloudSync();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (cloudRef && !isSyncingFromCloud) {
+        try {
+          var copy = JSON.parse(JSON.stringify(state));
+          delete copy.setup;
+          cloudRef.set({ json: JSON.stringify(copy), updatedAt: Date.now() }, { merge: true })
+            .catch(function(err) { showToast('Save failed: ' + err.message, 'err'); });
+        } catch (err) {}
+      }
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'te' : 'en';
+      var lbl = currentLang === 'en' ? 'తెలుగు' : 'English';
+      ['langBtnSetup', 'langBtnEmp', 'langBtnMgr'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.textContent = lbl;
+      });
+      var sub = document.getElementById('setupSubtitle');
+      if (sub) sub.textContent = currentLang === 'en' ? 'Cheerful 24/7 Medical HRMS' : '24/7 మల్టీ-బ్రాంచ్ మెడికల్ HRMS';
+    }
+
+    function matchesLogin(person, rawInput) {
+      if (!person) return false;
+      var raw = String(rawInput || '').trim().toLowerCase();
+      if (!raw) return false;
+      var digits = raw.replace(/\D/g, '');
+      var byName = String(person.name || '').trim().toLowerCase() === raw;
+      var byCode = String(person.code || '').trim().toLowerCase() === raw;
+      var byEmail = person.email && String(person.email).trim().toLowerCase() === raw;
+      var byPhone = digits.length >= 6 && String(person.phone || '').replace(/\D/g, '') === digits;
+      return byName || byCode || byEmail || byPhone;
+    }
+
+    // ---- SETUP & LOGIN ----
+    var selectedRole = 'EMPLOYEE';
+    function renderSetup() {
+      var visibleStores = (selectedRole === 'SUPER_ADMIN') ? (state.stores || []) : (state.stores || []).filter(isStoreEnabled);
+      if (!selectedStoreId || (!visibleStores.some(function(s) { return s.id === selectedStoreId; }) && selectedStoreId !== ADD_NEW_STORE_VAL)) {
+        selectedStoreId = (state.setup.storeId && visibleStores.some(function(s) { return s.id === state.setup.storeId; }))
+          ? state.setup.storeId : ((visibleStores[0] && visibleStores[0].id) || '');
+      }
+      renderSetupRoles();
+      renderSetupStores();
+    }
+    function pickSetupStore(id) { selectedStoreId = id; renderSetupStores(); }
+    function renderSetupStores() {
+      var list = document.getElementById('setupStorePickList');
+      var visibleStores = (selectedRole === 'SUPER_ADMIN') ? (state.stores || []) : (state.stores || []).filter(isStoreEnabled);
+      var html = visibleStores.map(function(s) {
+        var nick = s.nickname || makeStoreNick(s.name);
+        var active = selectedStoreId === s.id;
+        return '<button type="button" class="store-pick-item ' + (active ? 'active' : '') + (isStoreEnabled(s) ? '' : ' disabled-store') + '" onclick="pickSetupStore(\'' + esc(s.id) + '\')">' +
+          '<div class="topbar-left" style="flex:1;">' + renderStoreLogoHtml(s, 'store-logo-sm') +
+          '<div style="min-width:0;"><div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(nick) + ' — ' + esc(s.name) + (isStoreEnabled(s) ? '' : ' (Off)') + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(s.landmark) + '</div></div></div>' +
+          (active ? '<span class="pill pill-green">✓</span>' : '') + '</button>';
+      });
+      if (selectedRole === 'SUPER_ADMIN') {
+        var addActive = selectedStoreId === ADD_NEW_STORE_VAL;
+        html.push('<button type="button" class="store-pick-item add-new ' + (addActive ? 'active' : '') + '" onclick="pickSetupStore(\'' + ADD_NEW_STORE_VAL + '\')">' +
+          '<div class="topbar-left"><div class="store-logo store-logo-sm" style="background:#fff;color:#9c6b08;">➕</div>' +
+          '<div><div style="font-weight:800;font-size:13px;">Add New Store</div><div style="font-size:11px;opacity:0.85;">Opens creator after Super Admin PIN</div></div></div>' +
+          (addActive ? '<span class="pill pill-warn">✓</span>' : '') + '</button>');
+      }
+      if (!html.length) html.push('<div class="list-item">No active stores available. Contact Super Admin.</div>');
+      list.innerHTML = html.join('');
+      document.getElementById('setupStoreSub').textContent = selectedRole === 'SUPER_ADMIN'
+        ? 'Tap a branch, or tap "Add New Store" to create one after entering your PIN.' : 'Tap your branch by nickname or logo.';
+    }
+    function isRoleEnabledForStore(role, storeId) {
+      if (role === 'SUPER_ADMIN' || role === 'EMPLOYEE') return true;
+      if (role === 'MANAGING_PARTNER' && !flagOn('globalManagingPartner')) return false;
+      if (role === 'PARTNER' && !flagOn('globalPartner')) return false;
+      if (role === 'SUPERVISOR' && !flagOn('globalSupervisor')) return false;
+      var st = state.stores.find(function(s) { return s.id === storeId; });
+      return st && st.roles ? st.roles[role] !== false : true;
+    }
+    function renderSetupRoles() {
+      var roles = [
+        { k: 'EMPLOYEE', l: 'Employee' }, { k: 'SUPERVISOR', l: 'Supervisor' },
+        { k: 'PARTNER', l: 'Partner' }, { k: 'MANAGING_PARTNER', l: 'Managing Partner' },
+        { k: 'SUPER_ADMIN', l: 'Super Admin' }
+      ];
+      document.getElementById('setupRoleButtons').innerHTML = roles.map(function(r) {
+        return '<button type="button" class="role-btn ' + (selectedRole === r.k ? 'active' : '') + '" onclick="pickSetupRole(\'' + r.k + '\')">' + r.l + '</button>';
+      }).join('');
+      document.getElementById('setupLoginIdWrap').classList.toggle('hidden', selectedRole === 'SUPER_ADMIN');
+      document.getElementById('setupPinLabel').textContent = selectedRole === 'SUPER_ADMIN' ? 'Super Admin PIN' : 'PIN';
+    }
+    function pickSetupRole(r) {
+      selectedRole = r;
+      if (r !== 'SUPER_ADMIN' && selectedStoreId === ADD_NEW_STORE_VAL) {
+        var firstOn = state.stores.find(isStoreEnabled);
+        selectedStoreId = firstOn ? firstOn.id : '';
+      }
+      renderSetupRoles(); renderSetupStores();
+    }
+    function handleLogin() {
+      var storeId = selectedStoreId || '';
+      var rawId = (document.getElementById('setupLoginId').value || '').trim();
+      var pin = (document.getElementById('setupLoginPin').value || '').trim();
+
+      if (selectedRole === 'SUPER_ADMIN') {
+        if (pin !== String(state.superAdminPin || DEFAULT_ADMIN_PIN)) { showToast('Invalid Super Admin PIN', 'err'); return; }
+        var openAddStore = (storeId === ADD_NEW_STORE_VAL || !storeId);
+        state.setup = { loggedIn: true, role: 'SUPER_ADMIN', storeId: (openAddStore ? ((state.stores[0] && state.stores[0].id) || '') : storeId), empId: null, leaderId: 'SUPER_ADMIN' };
+        saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp();
+        if (openAddStore) { switchMgrTab('masters'); switchMasterSub('stores'); openAddStoreModal(); }
+        return;
+      }
+      if (!storeId) { showToast('No active store selected.', 'warn'); return; }
+      var stObj = state.stores.find(function(s) { return s.id === storeId; });
+      if (!isStoreEnabled(stObj)) { showToast('This store is currently disabled.', 'err'); return; }
+      if (!isRoleEnabledForStore(selectedRole, storeId)) { showToast('This role is turned off for the selected store.', 'err'); return; }
+      if (!rawId) { showToast('Enter your Name, Phone, or Email', 'warn'); return; }
+
+      if (selectedRole === 'EMPLOYEE') {
+        var emp = state.employees.find(function(e) { return e.active !== false && matchesLogin(e, rawId) && String(e.pin) === pin; });
+        if (!emp) { showToast('Invalid Name/Phone/Email or PIN', 'err'); return; }
+        state.setup = { loggedIn: true, role: 'EMPLOYEE', storeId: storeId, empId: emp.id, leaderId: null };
+        saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp(); return;
+      }
+      var ldr = state.leaders.find(function(l) { return l.active !== false && l.role === selectedRole && matchesLogin(l, rawId) && String(l.pin) === pin; });
+      if (!ldr) { showToast('Invalid ' + selectedRole.replace('_', ' ') + ' Name/Phone/Email or PIN', 'err'); return; }
+      state.setup = { loggedIn: true, role: selectedRole, storeId: storeId, empId: null, leaderId: ldr.id };
+      saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp();
+    }
+    function openBuddyLoginModal() {
+      openModal('<div class="card-title">Buddy Login (Quick Punch) <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<p class="card-sub">Punch in/out without saving your login on this device.</p>' +
+        '<form onsubmit="submitBuddyLoginPunch(event)" class="stack">' +
+          '<input id="blId" class="field" placeholder="Name, Phone, or Email" required autocomplete="off" />' +
+          '<input id="blPin" type="password" inputmode="numeric" class="field" placeholder="PIN" required autocomplete="off" />' +
+          '<button type="submit" class="btn btn-primary btn-full">Verify &amp; Punch</button></form>');
+    }
+    function submitBuddyLoginPunch(ev) {
+      ev.preventDefault();
+      var rawId = (document.getElementById('blId').value || '').trim();
+      var pin = (document.getElementById('blPin').value || '').trim();
+      var emp = state.employees.find(function(e) { return e.active !== false && matchesLogin(e, rawId) && String(e.pin) === pin; });
+      if (!emp) { showToast('Invalid Name/Phone/Email or PIN', 'err'); return; }
+      var firstOn = state.stores.find(isStoreEnabled);
+      var storeId = (selectedStoreId && selectedStoreId !== ADD_NEW_STORE_VAL) ? selectedStoreId : (firstOn ? firstOn.id : '');
+      var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
+      closeModal();
+      if (open) executePunchOut(emp, open, true); else confirmPunchIn(false, '', emp.id, storeId, true);
+    }
+    function logout() { state.setup.loggedIn = false; saveSessionLocal(); routeApp(); }
+
+    function routeApp() {
+      document.getElementById('screen-setup').classList.add('hidden');
+      document.getElementById('screen-employee').classList.add('hidden');
+      document.getElementById('screen-mgr').classList.add('hidden');
+      if (!state.setup || !state.setup.loggedIn) {
+        document.getElementById('screen-setup').classList.remove('hidden'); renderSetup();
+      } else if (state.setup.role === 'EMPLOYEE') {
+        document.getElementById('screen-employee').classList.remove('hidden'); initEmployeeView();
+      } else {
+        document.getElementById('screen-mgr').classList.remove('hidden'); initMgrView();
+      }
+    }
+
+    // ---- SYMBOL ENGINE ----
+    function computeSymbols(log) {
+      if (!flagOn('autoAttendanceSymbols')) return '';
+      if (log.noShow || log.autoClosed16h) return '🫵';
+      var out = [];
+      if (!log.isLate && !log.graceLate) out.push('👍');
+      else if (log.graceLate) out.push('👎');
+      var darkBlocks = Math.min(6, Math.ceil((log.lateBeyondGraceMins || 0) / 10) + Math.ceil((log.earlyExitMins || 0) / 10));
+      for (var i = 0; i < darkBlocks; i++) out.push('👎🏾');
+      var extra = (log.extraHours || 0) + (log.otHalfDayNight ? 1 : 0);
+      for (var j = 0; j < extra; j++) out.push('👍🏻');
+      return out.join('');
+    }
+    function getMonthTally(empId, ym) {
+      var t = { up: 0, lup: 0, dn: 0, ddn: 0, pt: 0 };
+      state.logs.filter(function(l) { return l.empId === empId && (l.shiftDate || '').indexOf(ym) === 0; }).forEach(function(l) {
+        var s = l.symbols || computeSymbols(l);
+        t.up += (s.match(/👍(?!🏻)/g) || []).length;
+        t.lup += (s.match(/👍🏻/g) || []).length;
+        t.dn += (s.match(/👎(?!🏾)/g) || []).length;
+        t.ddn += (s.match(/👎🏾/g) || []).length;
+        t.pt += (s.match(/🫵/g) || []).length;
+      });
+      return t;
+    }
+    function computeRanks(ym) {
+      var list = state.employees.filter(function(e) { return e.active !== false; }).map(function(e) {
+        return { empId: e.id, name: e.name, designation: e.designation, phone: e.phone, t: getMonthTally(e.id, ym), overall: 1, cadre: 1 };
+      });
+      var cmp = function(a, b) {
+        if (a.t.pt !== b.t.pt) return a.t.pt - b.t.pt;
+        if (a.t.ddn !== b.t.ddn) return a.t.ddn - b.t.ddn;
+        if (a.t.dn !== b.t.dn) return a.t.dn - b.t.dn;
+        if (a.t.lup !== b.t.lup) return b.t.lup - a.t.lup;
+        return b.t.up - a.t.up;
+      };
+      list.sort(cmp); list.forEach(function(x, i) { x.overall = i + 1; });
+      var byCadre = {};
+      list.forEach(function(x) { (byCadre[x.designation] = byCadre[x.designation] || []).push(x); });
+      Object.keys(byCadre).forEach(function(c) { byCadre[c].sort(cmp); byCadre[c].forEach(function(x, i) { x.cadre = i + 1; }); });
+      return list;
+    }
+    function openSymbolGuideModal() {
+      openModal('<div class="card-title">Attendance Symbol Guide <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<div class="stack" style="font-size:12.5px;margin-top:8px;">' +
+          '<div class="list-item"><strong>👍 On-Time:</strong> Punched in at or before shift start.</div>' +
+          '<div class="list-item"><strong>👎 Grace Period Late:</strong> Late within 15-min grace period.</div>' +
+          '<div class="list-item"><strong>👎🏾 10-Min Block:</strong> 1× per 10 min beyond grace (or early exit). Max 6×/shift.</div>' +
+          '<div class="list-item"><strong>👍🏻 Overtime Credit:</strong> 1× per extra hour past shift end.</div>' +
+          '<div class="list-item"><strong>🫵 No-Show / Missed Out:</strong> Unapproved absence or 16-hr auto-close.</div>' +
+          '<div class="list-item"><strong>⭐️ / 🍎 Manual Feedback:</strong> Strictly awarded by Partners, Managing Partners &amp; Super Admin.</div></div>');
+    }
+
+    // ---- EMPLOYEE VIEW ----
+    function getEmp() { return state.employees.find(function(e) { return e.id === state.setup.empId; }) || state.employees[0]; }
+    function initEmployeeView() {
+      var emp = getEmp();
+      var st = state.stores.find(function(s) { return s.id === state.setup.storeId; }) || state.stores[0];
+      document.getElementById('empTopLogo').innerHTML = renderStoreLogoHtml(st, 'store-logo-sm');
+      document.getElementById('empTopName').textContent = emp.name;
+      document.getElementById('empTopStore').textContent = (st ? ((st.nickname || makeStoreNick(st.name)) + ' • ') : '') + emp.designation;
+      document.getElementById('empShiftSelect').innerHTML = state.shifts.map(function(s) {
+        return '<option value="' + esc(s.id) + '" ' + (emp.shiftId === s.id ? 'selected' : '') + '>' + esc(s.name) + ' (' + s.start + '–' + s.end + ')</option>';
+      }).join('');
+      document.getElementById('empCalMonth').value = thisMonthISO();
+      document.getElementById('empBuddyBtn').classList.toggle('hidden', !flagOn('buddyPunch'));
+      document.getElementById('empHandoverBtn').classList.toggle('hidden', !flagOn('handoverNotes'));
+      document.getElementById('empRankCard').classList.toggle('hidden', !flagOn('monthlyRanking'));
+      document.getElementById('empRatingsCard').classList.toggle('hidden', !flagOn('employeeRatings'));
+      document.getElementById('empGrievCard').classList.toggle('hidden', !flagOn('grievanceDesk'));
+      document.getElementById('empTasksCard').classList.toggle('hidden', !flagOn('taskModule'));
+      updateEmpClock();
+      switchEmpTab('home');
+    }
+    function updateEmpClock() {
+      var d = new Date();
+      var elD = document.getElementById('empLiveDate'), elC = document.getElementById('empLiveClock');
+      if (elD) elD.textContent = d.toDateString();
+      if (elC) elC.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    setInterval(updateEmpClock, 15000);
+    function switchEmpTab(tab) {
+      ['home', 'calendar', 'profile'].forEach(function(t) {
+        document.getElementById('emp-tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('enav-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'home') renderEmpHome();
+      if (tab === 'calendar') renderEmpCalendar();
+      if (tab === 'profile') renderEmpProfile();
+      window.scrollTo(0, 0);
+    }
+    function changeEmpShift(sid) { getEmp().shiftId = sid; saveState(); renderEmpHome(); }
+    function renderEmpHome() {
+      var emp = getEmp();
+      var pendingTasks = flagOn('taskModule') ? state.tasks.filter(function(t) { return t.assigneeId === emp.id && t.status !== 'Done'; }) : [];
+      document.getElementById('empTaskBubble').classList.toggle('hidden', pendingTasks.length === 0);
+      document.getElementById('empTaskBubbleTxt').textContent = pendingTasks.length + ' Pending Task(s) / Intimation(s)';
+      var cb = document.getElementById('empCalBadge');
+      cb.classList.toggle('hidden', pendingTasks.length === 0);
+      cb.textContent = pendingTasks.length;
+
+      var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
+      var btn = document.getElementById('empPunchBtn');
+      if (open) {
+        btn.classList.add('out');
+        document.getElementById('empPunchBtnTitle').textContent = 'PUNCH OUT';
+        document.getElementById('empPunchBtnSub').textContent = 'In since ' + new Date(open.inTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      } else {
+        btn.classList.remove('out');
+        document.getElementById('empPunchBtnTitle').textContent = 'PUNCH IN';
+        document.getElementById('empPunchBtnSub').textContent = 'GPS & Shift verified';
+      }
+    }
+    function onEmpPunchClick() {
+      var emp = getEmp();
+      var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
+      if (open) { executePunchOut(emp, open, false); return; }
+      confirmPunchIn(false, '');
+    }
+    function confirmPunchIn(isER, reason, targetEmpId, overrideStoreId, fromBuddy) {
+      closeModal();
+      var emp = targetEmpId ? state.employees.find(function(e) { return e.id === targetEmpId; }) : getEmp();
+      var sh = state.shifts.find(function(s) { return s.id === emp.shiftId; }) || state.shifts[0];
+      var now = new Date(), td = todayISO();
+      var sp = sh.start.split(':').map(Number);
+      var sStart = new Date(now); sStart.setHours(sp[0], sp[1], 0, 0);
+      var diffM = Math.floor((now.getTime() - sStart.getTime()) / 60000);
+      var log = {
+        id: 'LOG_' + Date.now(), empId: emp.id, empName: emp.name, storeId: overrideStoreId || state.setup.storeId,
+        shiftId: sh.id, shiftName: sh.name, shiftDate: td, inTs: now.getTime(), outTs: null,
+        isLate: diffM > 15, graceLate: diffM > 0 && diffM <= 15, lateBeyondGraceMins: diffM > 15 ? diffM - 15 : 0,
+        earlyExitMins: 0, extraHours: 0, night2pmReliefOff: false, otHalfDayNight: false,
+        emergencyRecall: !!isER, erReason: reason || '', erApproved: false, symbols: ''
+      };
+      log.symbols = computeSymbols(log);
+      state.logs.unshift(log); saveState();
+      if (!fromBuddy && state.setup.loggedIn && state.setup.role === 'EMPLOYEE') renderEmpHome();
+      showToast(emp.name + ' punched IN ' + log.symbols);
+    }
+    function executePunchOut(emp, open, fromBuddy) {
+      var now = new Date(); open.outTs = now.getTime();
+      var sh = state.shifts.find(function(s) { return s.id === open.shiftId; }) || state.shifts[0];
+      var ep = sh.end.split(':').map(Number);
+      var sEnd = new Date(open.inTs); sEnd.setHours(ep[0], ep[1], 0, 0);
+      if (sh.overnight || sEnd.getTime() < open.inTs) sEnd.setDate(sEnd.getDate() + 1);
+      var deltaM = Math.floor((now.getTime() - sEnd.getTime()) / 60000);
+      if (deltaM >= 60) open.extraHours = Math.floor(deltaM / 60);
+      else if (deltaM < 0) open.earlyExitMins = Math.abs(deltaM);
+      open.symbols = computeSymbols(open);
+      saveState();
+      if (!fromBuddy && state.setup.loggedIn && state.setup.role === 'EMPLOYEE') renderEmpHome();
+      showToast(emp.name + ' punched OUT ' + open.symbols);
+    }
+    function openBuddyModal() {
+      var opts = state.employees.filter(function(e) { return e.active !== false; }).map(function(e) {
+        return '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>';
+      }).join('');
+      openModal('<div class="card-title">Buddy Punch <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<div class="stack" style="margin-top:8px;"><select id="budEmp" class="field">' + opts + '</select>' +
+        '<input id="budPin" type="password" inputmode="numeric" class="field" placeholder="Co-worker PIN" />' +
+        '<button type="button" class="btn btn-primary btn-full" onclick="submitBuddyPunch()">Verify &amp; Punch</button></div>');
+    }
+    function submitBuddyPunch() {
+      var id = document.getElementById('budEmp').value, pin = document.getElementById('budPin').value;
+      var emp = state.employees.find(function(e) { return e.id === id && String(e.pin) === String(pin); });
+      if (!emp) { showToast('Wrong PIN', 'err'); return; }
+      var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
+      if (open) { executePunchOut(emp, open, true); closeModal(); } else confirmPunchIn(false, '', emp.id, state.setup.storeId, true);
+    }
+    function openHandoverModal() {
+      openModal('<div class="card-title">Shift-End Handover <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveHandover(event)" class="stack" style="margin-top:8px;">' +
+        '<div class="grid2"><select id="hnArea" class="field"><option>OT</option><option>NICU</option><option>Casualty</option><option>Pharmacy</option><option>General</option></select>' +
+        '<input id="hnDate" type="date" class="field" value="' + todayISO() + '" required /></div>' +
+        '<div class="grid2"><input id="hnTarget" class="field" placeholder="To (e.g. Night Team)" required />' +
+        '<select id="hnShift" class="field">' + state.shifts.map(function(s){ return '<option>' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+        '<textarea id="hnNote" class="field" rows="3" required placeholder="Handover details..."></textarea>' +
+        '<button type="submit" class="btn btn-primary btn-full">Save Handover Note</button></form>');
+    }
+    function saveHandover(e) {
+      e.preventDefault();
+      var emp = getEmp();
+      state.handovers.unshift({ id: 'HND_' + Date.now(), empId: emp.id, empName: emp.name, storeId: state.setup.storeId, area: document.getElementById('hnArea').value, target: document.getElementById('hnTarget').value.trim(), date: document.getElementById('hnDate').value, shift: document.getElementById('hnShift').value, note: document.getElementById('hnNote').value.trim() });
+      saveState(); closeModal(); showToast('Handover note saved!');
+    }
+
+    // ---- CALENDAR ----
+    function buildCalGrid(containerId, ym, empId) {
+      var parts = ym.split('-').map(Number), year = parts[0], month = parts[1];
+      var firstDay = new Date(year, month - 1, 1).getDay(), daysInMonth = new Date(year, month, 0).getDate();
+      var html = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){ return '<div class="cal-hdr">' + d + '</div>'; }).join('');
+      for (var i = 0; i < firstDay; i++) html += '<div></div>';
+      var td = todayISO();
+      for (var day = 1; day <= daysInMonth; day++) {
+        var ds = ym + '-' + String(day).padStart(2, '0');
+        var dLogs = state.logs.filter(function(l) { return l.shiftDate === ds && (!empId || l.empId === empId); });
+        var cls = 'cal-cell' + (ds === td ? ' today' : '') + (dLogs.some(function(l) { return l.isLate; }) ? ' late' : (dLogs.length ? ' ok' : ''));
+        var syms = dLogs.slice(0, 2).map(function(l) { return l.symbols || ''; }).join('');
+        html += '<div class="' + cls + '" onclick="openDayDetailModal(\'' + ds + '\',' + (empId ? '\'' + empId + '\'' : 'null') + ')"><span>' + day + '</span><span class="cal-syms">' + syms + '</span></div>';
+      }
+      document.getElementById(containerId).innerHTML = html;
+    }
+    function renderEmpCalendar() {
+      var emp = getEmp(), ym = document.getElementById('empCalMonth').value || thisMonthISO();
+      buildCalGrid('empCalGrid', ym, emp.id);
+      var t = getMonthTally(emp.id, ym);
+      document.getElementById('empCalSummary').textContent = 'This Month: ' + t.up + '👍 ' + t.lup + '👍🏻 ' + t.dn + '👎 ' + t.ddn + '👎🏾 ' + t.pt + '🫵';
+      var tasks = state.tasks.filter(function(x) { return x.assigneeId === emp.id; });
+      document.getElementById('empTasksList').innerHTML = tasks.map(function(x) {
+        return '<div class="list-item"><div class="row"><strong>' + esc(x.type) + ': ' + esc(x.title) + '</strong><span class="pill pill-warn">' + esc(x.status) + '</span></div><div style="font-size:11px;color:var(--muted);">Due: ' + x.dueDate + ' ' + x.dueTime + '</div></div>';
+      }).join('') || '<div class="list-item">No tasks assigned.</div>';
+    }
+    function renderMgrCalendar() {
+      var ym = document.getElementById('mgrCalMonth').value || thisMonthISO();
+      buildCalGrid('mgrCalGrid', ym, null);
+      document.getElementById('mgrHandoverList').innerHTML = state.handovers.slice(0, 10).map(function(h) {
+        return '<div class="list-item"><strong>' + esc(h.area) + ' • ' + esc(h.date) + '</strong><div>' + esc(h.note) + '</div><div style="font-size:11px;color:var(--muted);">By ' + esc(h.empName) + '</div></div>';
+      }).join('') || '<div class="list-item">No handover notes yet.</div>';
+    }
+    function openDayDetailModal(ds, empId) {
+      var logs = state.logs.filter(function(l) { return l.shiftDate === ds && (!empId || l.empId === empId); });
+      openModal('<div class="card-title">Day Detail: ' + ds + ' <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><div class="stack" style="margin-top:8px;">' +
+        (logs.map(function(l) {
+          return '<div class="list-item"><strong>' + esc(l.empName) + '</strong> ' + (l.symbols || '') + '<div style="font-size:11px;color:var(--muted);">In: ' + new Date(l.inTs).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + (l.outTs ? ' • Out: ' + new Date(l.outTs).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ' • Active') + '</div></div>';
+        }).join('') || '<div class="list-item">No punches recorded.</div>') + '</div>');
+    }
+
+    // ---- EMPLOYEE PROFILE ----
+    function renderEmpProfile() {
+      var emp = getEmp();
+      document.getElementById('empProfileInfo').innerHTML = '<div class="list-item"><strong>' + esc(emp.name) + '</strong> — ' + esc(emp.designation) + '</div>' +
+        '<div class="grid2"><div class="list-item"><strong>Joined:</strong> ' + esc(emp.joiningDate || '—') + '</div><div class="list-item"><strong>Base:</strong> ₹' + emp.baseSalary.toLocaleString() + '</div></div>';
+      var ranks = computeRanks(thisMonthISO()), myR = ranks.find(function(r) { return r.empId === emp.id; });
+      if (myR) document.getElementById('empRankBody').innerHTML = '<div style="font-weight:700;">Overall: #' + myR.overall + ' of ' + ranks.length + ' • Cadre: #' + myR.cadre + '</div><div>' + myR.t.up + '👍 ' + myR.t.lup + '👍🏻 ' + myR.t.dn + '👎 ' + myR.t.ddn + '👎🏾 ' + myR.t.pt + '🫵</div>';
+      document.getElementById('empRatingsList').innerHTML = state.ratings.filter(function(r) { return r.empId === emp.id; }).map(function(r) {
+        return '<div class="list-item"><strong>' + r.symbol + ' ' + esc(r.source) + ':</strong> ' + esc(r.note) + '</div>';
+      }).join('') || '<div class="list-item">No feedback recorded yet.</div>';
+    }
+    function openLeaveModal() {
+      openModal('<div class="card-title">Apply Leave <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="submitLeave(event)" class="stack" style="margin-top:8px;"><div class="grid2"><input id="lvDate" type="date" class="field" value="' + todayISO() + '" required /><select id="lvType" class="field"><option value="1">Full Day (1.0)</option><option value="0.5">Half Day (0.5)</option></select></div>' +
+        '<input id="lvRel" class="field" placeholder="Reliever Name" required /><button type="submit" class="btn btn-primary btn-full">Submit Leave</button></form>');
+    }
+    function submitLeave(e) {
+      e.preventDefault(); var emp = getEmp();
+      state.leaves.unshift({ id: 'LV_' + Date.now(), empId: emp.id, empName: emp.name, storeId: state.setup.storeId, date: document.getElementById('lvDate').value, units: parseFloat(document.getElementById('lvType').value), reliever: document.getElementById('lvRel').value.trim(), status: 'Pending' });
+      saveState(); closeModal(); showToast('Leave submitted!');
+    }
+    function openSwapModal() {
+      var emp = getEmp();
+      var peers = state.employees.filter(function(e) { return e.id !== emp.id && e.active !== false; }).map(function(e) { return '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>'; }).join('');
+      var shOpts = state.shifts.map(function(s) { return '<option>' + esc(s.name) + '</option>'; }).join('');
+      openModal('<div class="card-title">Shift Swap / Assign <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="submitSwap(event)" class="stack" style="margin-top:8px;"><select id="swMode" class="field"><option value="SWAP">Mutual Swap</option><option value="ASSIGN">One-Way Assign</option></select>' +
+        '<select id="swPeer" class="field">' + peers + '</select><div class="grid2"><input id="swDateA" type="date" class="field" value="' + todayISO() + '" required /><select id="swShiftA" class="field">' + shOpts + '</select></div>' +
+        '<button type="submit" class="btn btn-accent btn-full">Send Request</button></form>');
+    }
+    function submitSwap(e) {
+      e.preventDefault(); var emp = getEmp(), peer = state.employees.find(function(x) { return x.id === document.getElementById('swPeer').value; });
+      state.swaps.unshift({ id: 'SWP_' + Date.now(), mode: document.getElementById('swMode').value, fromEmpId: emp.id, fromName: emp.name, toEmpId: peer.id, toName: peer.name, storeId: state.setup.storeId, dateA: document.getElementById('swDateA').value, shiftA: document.getElementById('swShiftA').value, dateB: todayISO(), shiftB: '', peerAccepted: false, supApproved: false, status: 'Awaiting Peer' });
+      saveState(); closeModal(); showToast('Request sent!');
+    }
+    function submitGrievance(e) {
+      e.preventDefault(); var emp = getEmp();
+      state.grievances.unshift({ id: 'GRV_' + Date.now(), empId: emp.id, empName: emp.name, storeId: state.setup.storeId, category: document.getElementById('empGrievCat').value, text: document.getElementById('empGrievText').value.trim(), confidential: document.getElementById('empGrievConf').checked, status: 'Open', ts: Date.now() });
+      document.getElementById('empGrievText').value = ''; saveState(); showToast('Concern submitted!');
+    }
+
+    // ---- MANAGEMENT VIEW ----
+    function initMgrView() {
+      var r = state.setup.role;
+      var ldr = state.leaders.find(function(l) { return l.id === state.setup.leaderId; });
+      var st = state.stores.find(function(s) { return s.id === state.setup.storeId; }) || state.stores[0];
+      document.getElementById('mgrTopLogo').innerHTML = renderStoreLogoHtml(st, 'store-logo-sm');
+      document.getElementById('mgrTopName').textContent = r === 'SUPER_ADMIN' ? 'Super Admin' : (ldr ? ldr.name : r);
+      document.getElementById('mgrTopRole').textContent = r.replace('_', ' ') + (st ? (' • ' + (st.nickname || makeStoreNick(st.name))) : '');
+      document.getElementById('mgrCalMonth').value = thisMonthISO();
+      document.getElementById('finMonth').value = thisMonthISO();
+      document.getElementById('tDueDate').value = todayISO();
+      document.getElementById('mnav-masters').classList.toggle('hidden', r !== 'SUPER_ADMIN');
+      document.getElementById('mnav-finance').classList.toggle('hidden', r === 'SUPERVISOR');
+      document.getElementById('mgrLeadersCard').classList.toggle('hidden', r === 'SUPERVISOR');
+      switchMgrTab('home');
+    }
+
+    function switchMgrTab(tab) {
+      if (tab === 'masters' && state.setup.role !== 'SUPER_ADMIN') { showToast('Masters are restricted to Super Admin only.', 'err'); return; }
+      ['home', 'stores', 'calendar', 'hr', 'finance', 'masters'].forEach(function(t) {
+        var panel = document.getElementById('mgr-tab-' + t);
+        var btn = document.getElementById('mnav-' + t);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+      if (tab === 'home') renderMgrHome();
+      if (tab === 'stores') renderMgrStoresTab();
+      if (tab === 'calendar') renderMgrCalendar();
+      if (tab === 'hr') renderMgrHR();
+      if (tab === 'finance') renderFinance();
+      if (tab === 'masters') renderMasters();
+      window.scrollTo(0, 0);
+    }
+
+    // ---- STORE-CENTRIC INTERFACE ----
+    function renderMgrStoresTab() {
+      if (activeStoreViewId) { openStoreCentricView(activeStoreViewId); return; }
+      document.getElementById('storesListView').classList.remove('hidden');
+      document.getElementById('storeDetailView').classList.add('hidden');
+      var permitted = getPermittedStores(), td = todayISO();
+      document.getElementById('mgrPermittedStoresList').innerHTML = permitted.length ? permitted.map(function(s) {
+        var nick = s.nickname || makeStoreNick(s.name);
+        var logsCount = state.logs.filter(function(l) { return l.storeId === s.id && l.shiftDate === td; }).length;
+        var staffCount = state.employees.filter(function(e) { return e.active !== false && Array.isArray(e.stores) && e.stores.indexOf(s.id) !== -1; }).length;
+        return '<button type="button" class="store-pick-item" onclick="openStoreCentricView(\'' + esc(s.id) + '\')">' +
+          '<div class="topbar-left" style="flex:1;">' + renderStoreLogoHtml(s, '') +
+          '<div style="min-width:0;"><div style="font-weight:800;font-size:14px;">' + esc(nick) + ' — ' + esc(s.name) + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);">' + esc(s.landmark) + ' • ' + staffCount + ' Staff • ' + logsCount + ' Punches Today</div></div></div>' +
+          (isStoreEnabled(s) ? '<span class="pill pill-green">Active</span>' : '<span class="pill pill-red">Disabled</span>') + '</button>';
+      }).join('') : '<div class="list-item">No stores are currently permitted for your account.</div>';
+    }
+    function closeStoreCentricView() { activeStoreViewId = null; renderMgrStoresTab(); }
+    function openStoreCentricView(storeId) {
+      var s = state.stores.find(function(x) { return x.id === storeId; });
+      if (!s) { closeStoreCentricView(); return; }
+      activeStoreViewId = storeId;
+      document.getElementById('storesListView').classList.add('hidden');
+      var container = document.getElementById('storeDetailView');
+      container.classList.remove('hidden');
+
+      var nick = s.nickname || makeStoreNick(s.name), td = todayISO();
+      var logs = state.logs.filter(function(l) { return l.storeId === storeId && l.shiftDate === td; });
+      var lateCount = logs.filter(function(l) { return l.isLate; }).length;
+      var storeStaff = state.employees.filter(function(e) { return e.active !== false && Array.isArray(e.stores) && e.stores.indexOf(storeId) !== -1; });
+      var storeLeaves = state.leaves.filter(function(l) { return l.status === 'Pending' && l.storeId === storeId; });
+      var canEditEmp = canEditRole('EMPLOYEE');
+
+      var html = '<div class="card card-pastel-mint stack"><div class="row">' +
+        '<button type="button" class="btn btn-soft btn-sm" onclick="closeStoreCentricView()">← All Stores</button>' +
+        (isStoreEnabled(s) ? '<span class="pill pill-green">Active</span>' : '<span class="pill pill-red">Disabled</span>') + '</div>' +
+        '<div class="topbar-left" style="margin-top:4px;">' + renderStoreLogoHtml(s, '') +
+        '<div><div style="font-weight:900;font-size:17px;">' + esc(nick) + ' — ' + esc(s.name) + '</div>' +
+        '<div style="font-size:12px;color:var(--muted);">' + esc(s.landmark) + ' • Geofence ' + s.radius + 'm</div></div></div>' +
+        (state.setup.role === 'SUPER_ADMIN' ? '<div class="row-wrap"><button type="button" class="btn btn-accent btn-sm" onclick="openEditStoreModal(\'' + s.id + '\')">✏️ Edit Store / Logo</button></div>' : '') + '</div>' +
+        '<div class="grid3"><div class="kpi kpi-mint"><div class="kpi-num">' + logs.length + '</div><div class="kpi-lbl">In Today</div></div>' +
+        '<div class="kpi kpi-rose"><div class="kpi-num">' + lateCount + '</div><div class="kpi-lbl">Late</div></div>' +
+        '<div class="kpi kpi-sky"><div class="kpi-num">' + storeStaff.length + '</div><div class="kpi-lbl">Staff</div></div></div>' +
+        '<div class="card"><div class="card-title">Today\'s Attendance (' + esc(nick) + ')</div>' +
+        (logs.map(function(l) {
+          return '<div class="list-item"><div class="row"><strong>' + esc(l.empName) + ' ' + (l.symbols || '') + '</strong><span class="pill ' + (l.isLate ? 'pill-red' : 'pill-green') + '">' + (l.isLate ? 'Late' : 'On-Time') + '</span></div>' +
+            '<div style="font-size:11px;color:var(--muted);">' + esc(l.shiftName) + ' • In: ' + new Date(l.inTs).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + (l.outTs ? ' • Out: ' + new Date(l.outTs).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ' • Active') + '</div></div>';
+        }).join('') || '<div class="list-item">No punches recorded for this store today.</div>') + '</div>' +
+        '<div class="card card-pastel-sky"><div class="card-title">Assigned Staff (' + storeStaff.length + ')</div>' +
+        (storeStaff.map(function(e) {
+          return '<div class="list-item row"><div><strong>' + esc(e.name) + '</strong> <span style="color:var(--muted);">(' + esc(e.designation) + ')</span><div style="font-size:11px;color:var(--muted);">' + esc(e.phone || '—') + '</div></div>' +
+            (canEditEmp ? '<button type="button" class="btn btn-accent btn-sm" onclick="openEditEmpModal(\'' + e.id + '\')">✏️ Edit</button>' : '') + '</div>';
+        }).join('') || '<div class="list-item">No staff assigned to this store yet.</div>') + '</div>';
+
+      if (storeLeaves.length) {
+        html += '<div class="card card-pastel-peach"><div class="card-title">Pending Leaves (' + storeLeaves.length + ')</div>' +
+          storeLeaves.map(function(l) {
+            return '<div class="list-item row"><span><strong>' + esc(l.empName) + '</strong> (' + l.date + ', ' + l.units + 'd)</span><button type="button" class="btn btn-primary btn-sm" onclick="approveLeave(\'' + l.id + '\');openStoreCentricView(\'' + storeId + '\')">Approve</button></div>';
+          }).join('') + '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function getActionItems() {
+      var items = [], now = Date.now();
+      state.leaves.filter(function(l) { return l.status === 'Pending'; }).forEach(function(l) { items.push('📝 Leave: ' + l.empName + ' (' + l.date + ')'); });
+      state.grievances.filter(function(g) { return g.status === 'Open' && (!g.confidential || state.setup.role !== 'SUPERVISOR'); }).forEach(function(g) { items.push('⚠️ Grievance: ' + g.category); });
+      return items;
+    }
+    function openActionCenterModal() {
+      var items = getActionItems();
+      openModal('<div class="card-title">Action Required (' + items.length + ') <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><div class="stack" style="margin-top:8px;">' +
+        (items.map(function(i) { return '<div class="list-item">' + esc(i) + '</div>'; }).join('') || '<div class="list-item">All clear!</div>') + '</div>');
+    }
+    function renderMgrHome() {
+      var acts = getActionItems();
+      document.getElementById('mgrActionCard').classList.toggle('hidden', acts.length === 0);
+      document.getElementById('mgrActionTitle').textContent = 'Action Required (' + acts.length + ')';
+      var todayLogs = state.logs.filter(function(l) { return l.shiftDate === todayISO(); });
+      document.getElementById('kpiIn').textContent = todayLogs.length;
+      document.getElementById('kpiLate').textContent = todayLogs.filter(function(l) { return l.isLate; }).length;
+      document.getElementById('kpiPending').textContent = state.leaves.filter(function(l) { return l.status === 'Pending'; }).length;
+      document.getElementById('mgrLiveList').innerHTML = todayLogs.map(function(l) {
+        return '<div class="list-item"><div class="row"><strong>' + esc(l.empName) + ' ' + (l.symbols || '') + '</strong><span class="pill ' + (l.isLate ? 'pill-red' : 'pill-green') + '">' + (l.isLate ? 'Late' : 'On-Time') + '</span></div></div>';
+      }).join('') || '<div class="list-item">No punches today yet.</div>';
+      document.getElementById('mgrApprovalsList').innerHTML = state.leaves.filter(function(l) { return l.status === 'Pending'; }).map(function(l) {
+        return '<div class="list-item row"><span>Leave: <strong>' + esc(l.empName) + '</strong> (' + l.date + ')</span><button type="button" class="btn btn-primary btn-sm" onclick="approveLeave(\'' + l.id + '\')">Approve</button></div>';
+      }).join('') || '<div class="list-item">No pending approvals.</div>';
+      document.getElementById('tAssignee').innerHTML = state.employees.filter(function(e) { return e.active !== false; }).map(function(e) {
+        return '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>';
+      }).join('');
+      document.getElementById('mgrTasksList').innerHTML = state.tasks.map(function(t) {
+        return '<div class="list-item"><div class="row"><strong>' + esc(t.title) + '</strong><span class="pill pill-warn">' + esc(t.status) + '</span></div></div>';
+      }).join('');
+    }
+    function hideMyCelebCard() { document.getElementById('mgrCelebCard').classList.add('hidden'); }
+    function approveLeave(id) { var l = state.leaves.find(function(x) { return x.id === id; }); if (l) l.status = 'Approved'; saveState(); renderMgrHome(); showToast('Leave approved'); }
+    function createTask(e) {
+      e.preventDefault();
+      var aid = document.getElementById('tAssignee').value, ae = state.employees.find(function(x) { return x.id === aid; });
+      state.tasks.unshift({ id: 'TSK_' + Date.now(), type: document.getElementById('tType').value, title: document.getElementById('tTitle').value.trim(), assigneeId: aid, assigneeName: ae ? ae.name : aid, dueDate: document.getElementById('tDueDate').value, dueTime: document.getElementById('tDueTime').value, status: 'Pending' });
+      document.getElementById('tTitle').value = ''; saveState(); renderMgrHome(); showToast('Task entrusted!');
+    }
+
+    // ---- HR DIRECTORY ----
+    function renderMgrHR() {
+      var canManageEmp = canEditRole('EMPLOYEE');
+      document.getElementById('mgrStaffList').innerHTML = state.employees.map(function(e) {
+        return '<div class="list-item"><div class="row"><div><strong>' + esc(e.name) + '</strong> <span style="color:var(--muted);">(' + esc(e.designation) + ')</span>' +
+          '<div style="font-size:11px;color:var(--muted);">PIN: <strong>' + (canManageEmp ? esc(e.pin) : '••••') + '</strong> • ' + esc(e.phone || '—') + '</div></div>' +
+          (canManageEmp ? '<button type="button" class="btn btn-accent btn-sm" onclick="openEditEmpModal(\'' + e.id + '\')">✏️ Edit / PIN</button>' : '') + '</div></div>';
+      }).join('');
+
+      var editableLeaders = state.leaders.filter(function(l) { return state.setup.role === 'SUPER_ADMIN' || canEditRole(l.role); });
+      var btnAddL = document.getElementById('btnAddLeader');
+      if (btnAddL) btnAddL.classList.toggle('hidden', state.setup.role === 'SUPERVISOR');
+      document.getElementById('mgrLeadersList').innerHTML = editableLeaders.map(function(l) {
+        return '<div class="list-item"><div class="row"><div><strong>' + esc(l.name) + '</strong> <span class="pill pill-lav">' + esc(l.role.replace('_', ' ')) + '</span>' +
+          '<div style="font-size:11px;color:var(--muted);">PIN: <strong>' + esc(l.pin) + '</strong> • ' + esc(l.phone || '—') + '</div></div>' +
+          '<button type="button" class="btn btn-accent btn-sm" onclick="openEditLeaderModal(\'' + l.id + '\')">✏️ Edit / PIN</button></div></div>';
+      }).join('') || '<div class="list-item">No lower-tier leaders available.</div>';
+
+      var ranks = computeRanks(thisMonthISO());
+      document.getElementById('mgrLeaderboardList').innerHTML = ranks.map(function(r) {
+        return '<div class="list-item row"><div><strong>#' + r.overall + ' ' + esc(r.name) + '</strong></div><div>' + r.t.up + '👍 ' + r.t.lup + '👍🏻</div></div>';
+      }).join('');
+      document.getElementById('mgrGrievInbox').innerHTML = state.grievances.filter(function(g) { return !g.confidential || state.setup.role !== 'SUPERVISOR'; }).map(function(g) {
+        return '<div class="list-item"><strong>' + esc(g.category) + '</strong> — ' + esc(g.empName) + '<div>' + esc(g.text) + '</div></div>';
+      }).join('') || '<div class="list-item">No grievances reported.</div>';
+    }
+    function openEditEmpModal(id) {
+      var e = state.employees.find(function(x) { return x.id === id; }); if (!e) return;
+      openModal('<div class="card-title">Edit Staff / Reset PIN <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveEditEmp(event,\'' + e.id + '\')" class="stack" style="margin-top:8px;">' +
+        '<div><label class="label">Full Name</label><input id="eeName" class="field" value="' + esc(e.name) + '" required /></div>' +
+        '<div class="grid2"><div><label class="label">PIN</label><input id="eePin" class="field" value="' + esc(e.pin) + '" required /></div>' +
+        '<div><label class="label">Phone</label><input id="eePhone" class="field" value="' + esc(e.phone || '') + '" /></div></div>' +
+        '<div class="grid2"><div><label class="label">Designation</label><input id="eeDesig" class="field" value="' + esc(e.designation) + '" required /></div>' +
+        '<div><label class="label">Base Salary</label><input id="eeSal" type="number" class="field" value="' + e.baseSalary + '" required /></div></div>' +
+        '<button type="submit" class="btn btn-primary btn-full">Save Changes</button></form>');
+    }
+    function saveEditEmp(ev, id) {
+      ev.preventDefault(); var e = state.employees.find(function(x) { return x.id === id; }); if (!e) return;
+      e.name = document.getElementById('eeName').value.trim(); e.code = e.name;
+      e.pin = document.getElementById('eePin').value.trim(); e.phone = document.getElementById('eePhone').value.trim();
+      e.designation = document.getElementById('eeDesig').value.trim(); e.baseSalary = Number(document.getElementById('eeSal').value) || 0;
+      saveState(); closeModal(); renderMgrHR(); if (activeStoreViewId) openStoreCentricView(activeStoreViewId); showToast('Updated!');
+    }
+    function openAddEmpModal() {
+      openModal('<div class="card-title">Add Staff <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveNewEmp(event)" class="stack" style="margin-top:8px;">' +
+        '<input id="neName" class="field" placeholder="Full Name" required />' +
+        '<div class="grid2"><input id="nePin" class="field" placeholder="PIN" value="1234" required /><input id="neDesig" class="field" placeholder="Designation" required /></div>' +
+        '<div class="grid2"><input id="nePhone" class="field" placeholder="Mobile" /><input id="neSal" type="number" class="field" value="20000" required /></div>' +
+        '<button type="submit" class="btn btn-primary btn-full">Save Employee</button></form>');
+    }
+    function saveNewEmp(e) {
+      e.preventDefault(); var name = document.getElementById('neName').value.trim();
+      state.employees.push({ id: 'EMP_' + Date.now(), code: name, name: name, pin: document.getElementById('nePin').value.trim(), designation: document.getElementById('neDesig').value.trim(), phone: document.getElementById('nePhone').value.trim(), email: '', stores: state.setup.storeId ? [state.setup.storeId] : [], shiftId: state.shifts[0].id, baseSalary: Number(document.getElementById('neSal').value) || 0, pfActive: true, active: true, settled: false });
+      saveState(); closeModal(); renderMgrHR(); showToast('Employee added!');
+    }
+    function openAddLeaderModal() {
+      var roleOpts = ['SUPERVISOR', 'PARTNER', 'MANAGING_PARTNER'].filter(canEditRole).map(function(rk) { return '<option value="' + rk + '">' + rk.replace('_', ' ') + '</option>'; }).join('');
+      openModal('<div class="card-title">Add Leader <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveNewLeader(event)" class="stack" style="margin-top:8px;"><select id="nlRole" class="field">' + roleOpts + '</select>' +
+        '<input id="nlName" class="field" placeholder="Full Name" required /><div class="grid2"><input id="nlPhone" class="field" placeholder="Phone" /><input id="nlPin" class="field" value="1234" required /></div>' +
+        '<button type="submit" class="btn btn-primary btn-full">Save Leader</button></form>');
+    }
+    function saveNewLeader(ev) {
+      ev.preventDefault(); var name = document.getElementById('nlName').value.trim();
+      state.leaders.push({ id: 'LDR_' + Date.now(), role: document.getElementById('nlRole').value, name: name, code: name, pin: document.getElementById('nlPin').value.trim(), phone: document.getElementById('nlPhone').value.trim(), email: '', stores: ['ALL'], active: true });
+      saveState(); closeModal(); renderMgrHR(); showToast('Leader added!');
+    }
+    function openEditLeaderModal(id) {
+      var l = state.leaders.find(function(x) { return x.id === id; }); if (!l || !canEditRole(l.role)) return;
+      openModal('<div class="card-title">Edit Leader <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveEditLeader(event,\'' + l.id + '\')" class="stack" style="margin-top:8px;"><input id="elName" class="field" value="' + esc(l.name) + '" required />' +
+        '<div class="grid2"><input id="elPin" class="field" value="' + esc(l.pin) + '" required /><input id="elPhone" class="field" value="' + esc(l.phone || '') + '" /></div>' +
+        '<button type="submit" class="btn btn-primary btn-full">Save Changes</button></form>');
+    }
+    function saveEditLeader(ev, id) {
+      ev.preventDefault(); var l = state.leaders.find(function(x) { return x.id === id; }); if (!l) return;
+      l.name = document.getElementById('elName').value.trim(); l.code = l.name;
+      l.pin = document.getElementById('elPin').value.trim(); l.phone = document.getElementById('elPhone').value.trim();
+      saveState(); closeModal(); renderMgrHR(); showToast('Leader updated!');
+    }
+
+    // ---- FINANCE ----
+    function renderFinance() {
+      var ym = document.getElementById('finMonth').value || thisMonthISO();
+      var days = new Date(Number(ym.split('-')[0]), Number(ym.split('-')[1]), 0).getDate();
+      var rows = state.employees.filter(function(e) { return e.active !== false; }).map(function(e) {
+        var gross = Math.round(e.baseSalary), empPf = e.pfActive ? Math.round(Math.min(gross, 25000) * 0.12) : 0;
+        return { name: e.name, gross: gross, empPf: empPf, net: gross - empPf };
+      });
+      var tot = rows.reduce(function(a, b) { return a + b.net; }, 0);
+      document.getElementById('finSummary').innerHTML = '<div class="kpi kpi-mint"><div class="kpi-num">₹' + tot.toLocaleString() + '</div><div class="kpi-lbl">Net Take-Home</div></div><div class="kpi kpi-sky"><div class="kpi-num">' + days + 'd</div><div class="kpi-lbl">Month Days</div></div>';
+      document.getElementById('finList').innerHTML = rows.map(function(r) {
+        return '<div class="list-item row"><strong>' + esc(r.name) + '</strong><strong>₹' + r.net.toLocaleString() + '</strong></div>';
+      }).join('');
+    }
+    function toggleLockMonth() { var ym = document.getElementById('finMonth').value || thisMonthISO(); state.lockedMonths[ym] = !state.lockedMonths[ym]; saveState(); renderFinance(); }
+    function exportPayrollCSV() { showToast('Exported CSV!'); }
+
+    // ---- MASTERS (SUPER ADMIN ONLY) ----
+    function switchMasterSub(sub, btn) {
+      ['stores', 'shifts', 'compliance', 'doctors', 'security', 'flags'].forEach(function(s) {
+        var panel = document.getElementById('msub-' + s);
+        if (panel) panel.classList.toggle('hidden', s !== sub);
+      });
+      document.querySelectorAll('.subtab').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-msub') === sub);
+      });
+    }
+    function changeSuperAdminPin(e) {
+      e.preventDefault();
+      var oldP = document.getElementById('secOldPin').value.trim(), newP = document.getElementById('secNewPin').value.trim(), confP = document.getElementById('secConfirmPin').value.trim();
+      if (oldP !== String(state.superAdminPin || DEFAULT_ADMIN_PIN)) { showToast('Current PIN is incorrect', 'err'); return; }
+      if (newP.length < 4 || newP !== confP) { showToast('PINs must match and be 4+ digits', 'err'); return; }
+      state.superAdminPin = newP; saveState();
+      document.getElementById('secOldPin').value = ''; document.getElementById('secNewPin').value = ''; document.getElementById('secConfirmPin').value = '';
+      showToast('Super Admin PIN updated!');
+    }
+    function renderMasters() {
+      document.getElementById('storesMasterList').innerHTML = state.stores.map(function(s) {
+        var nick = s.nickname || makeStoreNick(s.name), enabled = isStoreEnabled(s);
+        return '<div class="list-item stack" style="' + (enabled ? '' : 'opacity:0.7;') + '">' +
+          '<div class="row"><div class="topbar-left" style="flex:1;">' + renderStoreLogoHtml(s, 'store-logo-sm') +
+          '<div style="min-width:0;"><div><strong>' + esc(nick) + '</strong> — ' + esc(s.name) + '</div><div style="font-size:11px;color:var(--muted);">' + esc(s.landmark) + '</div></div></div>' +
+          '<div class="row-wrap"><button type="button" class="toggle ' + (enabled ? 'on' : '') + '" onclick="toggleStoreEnabled(\'' + s.id + '\')"></button>' +
+          '<button type="button" class="btn btn-accent btn-sm" onclick="openEditStoreModal(\'' + s.id + '\')">✏️ Edit</button></div></div></div>';
+      }).join('');
+      document.getElementById('shiftsMasterList').innerHTML = state.shifts.map(function(s) {
+        return '<div class="list-item row"><strong>' + esc(s.name) + ' (' + s.start + '–' + s.end + ')</strong><button type="button" class="pill pill-red" onclick="delShift(\'' + s.id + '\')">Remove</button></div>';
+      }).join('');
+      document.getElementById('compMasterList').innerHTML = state.compliance.map(function(c) {
+        return '<div class="list-item row"><strong>' + esc(c.name) + '</strong><span>' + esc(c.dueDate) + '</span></div>';
+      }).join('');
+      document.getElementById('doctorsMasterBody').innerHTML = state.doctors.map(function(d) {
+        return '<div class="list-item"><strong>' + esc(d.name) + '</strong> — ' + esc(d.specialty) + '</div>';
+      }).join('');
+      document.getElementById('flagsMasterList').innerHTML = Object.keys(state.flags).map(function(k) {
+        return '<div class="switch-row"><span style="font-size:12px;font-weight:700;">' + esc(k) + '</span><button type="button" class="toggle ' + (state.flags[k] ? 'on' : '') + '" onclick="flipFlag(\'' + k + '\')"></button></div>';
+      }).join('');
+    }
+    function toggleStoreEnabled(sid) {
+      var s = state.stores.find(function(x) { return x.id === sid; }); if (!s) return;
+      s.enabled = !isStoreEnabled(s); saveState(); renderMasters();
+      showToast((s.nickname || s.name) + (s.enabled ? ' enabled.' : ' disabled.'));
+    }
+    function flipFlag(k) { state.flags[k] = !state.flags[k]; saveState(); renderMasters(); }
+    function setAllFlags(v) { Object.keys(state.flags).forEach(function(k) { state.flags[k] = v; }); saveState(); renderMasters(); }
+    function setMinimalFlags() { setAllFlags(false); state.flags.gpsGeofence = true; state.flags.globalSupervisor = true; saveState(); renderMasters(); }
+    function delShift(id) { if (state.shifts.length > 1) { state.shifts = state.shifts.filter(function(s) { return s.id !== id; }); saveState(); renderMasters(); } }
+    function buildColorSelect(selectedBg) {
+      return PASTEL_SWATCHES.map(function(sw, idx) { return '<option value="' + idx + '" ' + (selectedBg === sw.bg ? 'selected' : '') + '>' + sw.name + '</option>'; }).join('');
+    }
+    function openAddStoreModal() {
+      openModal('<div class="card-title">Add Store <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveStore(event)" class="stack" style="margin-top:8px;">' +
+        '<input id="nsName" class="field" placeholder="Full Name (e.g. Sree Havisha Hospital)" required />' +
+        '<div class="grid2"><input id="nsNick" class="field" placeholder="Nickname (SHH)" maxlength="6" /><select id="nsColor" class="field">' + buildColorSelect('#d8f5e7') + '</select></div>' +
+        '<input id="nsLogo" class="field" placeholder="Emoji or Image URL" /><input id="nsLand" class="field" placeholder="Landmark" required />' +
+        '<div class="grid2"><input id="nsLat" type="number" step="any" class="field" value="16.0215" required /><input id="nsLng" type="number" step="any" class="field" value="80.9195" required /></div>' +
+        '<input id="nsRad" type="number" class="field" value="60" required /><button type="submit" class="btn btn-primary btn-full">Save Store</button></form>');
+    }
+    function saveStore(e) {
+      e.preventDefault();
+      var name = document.getElementById('nsName').value.trim(), nick = document.getElementById('nsNick').value.trim().toUpperCase() || makeStoreNick(name);
+      var sw = PASTEL_SWATCHES[Number(document.getElementById('nsColor').value) || 0] || PASTEL_SWATCHES[0];
+      state.stores.push({ id: 'ST_' + Date.now(), name: name, nickname: nick, logo: document.getElementById('nsLogo').value.trim(), bgColor: sw.bg, fgColor: sw.fg, landmark: document.getElementById('nsLand').value.trim(), lat: Number(document.getElementById('nsLat').value) || 16.02, lng: Number(document.getElementById('nsLng').value) || 80.92, radius: Number(document.getElementById('nsRad').value) || 60, enabled: true, roles: { MANAGING_PARTNER: true, PARTNER: true, SUPERVISOR: true } });
+      saveState(); closeModal(); renderMasters(); showToast(nick + ' added!');
+    }
+    function openEditStoreModal(id) {
+      var s = state.stores.find(function(x) { return x.id === id; }); if (!s) return;
+      openModal('<div class="card-title">Edit Store <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
+        '<form onsubmit="saveEditStore(event,\'' + s.id + '\')" class="stack" style="margin-top:8px;">' +
+        '<input id="esName" class="field" value="' + esc(s.name) + '" required />' +
+        '<div class="grid2"><input id="esNick" class="field" value="' + esc(s.nickname || makeStoreNick(s.name)) + '" maxlength="6" required /><select id="esColor" class="field">' + buildColorSelect(s.bgColor || '#d8f5e7') + '</select></div>' +
+        '<input id="esLogo" class="field" value="' + esc(s.logo || '') + '" /><input id="esLand" class="field" value="' + esc(s.landmark) + '" required />' +
+        '<button type="submit" class="btn btn-primary btn-full">Update Store</button></form>');
+    }
+    function saveEditStore(e, id) {
+      e.preventDefault(); var s = state.stores.find(function(x) { return x.id === id; }); if (!s) return;
+      var sw = PASTEL_SWATCHES[Number(document.getElementById('esColor').value) || 0] || PASTEL_SWATCHES[0];
+      s.name = document.getElementById('esName').value.trim(); s.nickname = document.getElementById('esNick').value.trim().toUpperCase();
+      s.logo = document.getElementById('esLogo').value.trim(); s.bgColor = sw.bg; s.fgColor = sw.fg;
+      s.landmark = document.getElementById('esLand').value.trim();
+      saveState(); closeModal(); renderMasters(); if (activeStoreViewId === id) openStoreCentricView(id); showToast('Store updated!');
+    }
+    function openAddShiftModal() {
+      openModal('<div class="card-title">Add Shift <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveShift(event)" class="stack" style="margin-top:8px;"><input id="shName" class="field" placeholder="Shift Name" required /><div class="grid2"><input id="shStart" type="time" class="field" value="06:00" required /><input id="shEnd" type="time" class="field" value="14:00" required /></div><button type="submit" class="btn btn-primary btn-full">Save Shift</button></form>');
+    }
+    function saveShift(e) { e.preventDefault(); state.shifts.push({ id: 'SHF_' + Date.now(), name: document.getElementById('shName').value.trim(), start: document.getElementById('shStart').value, end: document.getElementById('shEnd').value, overnight: false }); saveState(); closeModal(); renderMasters(); }
+    function openAddCompModal() {
+      openModal('<div class="card-title">Add Compliance Item <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveComp(event)" class="stack" style="margin-top:8px;"><input id="cmName" class="field" placeholder="Item Name" required /><input id="cmDue" type="date" class="field" value="' + todayISO() + '" required /><button type="submit" class="btn btn-primary btn-full">Save Item</button></form>');
+    }
+    function saveComp(e) { e.preventDefault(); state.compliance.push({ id: 'CMP_' + Date.now(), name: document.getElementById('cmName').value.trim(), dueDate: document.getElementById('cmDue').value, status: 'Pending' }); saveState(); closeModal(); renderMasters(); }
+
+    loadState();
+    routeApp();
+  </script>
+</body>
+</html>
