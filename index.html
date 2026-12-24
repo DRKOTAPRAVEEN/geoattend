@@ -3,209 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#fff3eb" />
+  <meta name="theme-color" content="#f8f9fb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="GeoAttend" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b8f2d8'/%3E%3Cstop offset='100%25' stop-color='%23dfd0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-size='48' text-anchor='middle'%3E%F0%9F%8F%A5%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b8f2d8'/%3E%3Cstop offset='100%25' stop-color='%23dfd0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-size='88' text-anchor='middle'%3E%F0%9F%8F%A5%3C/text%3E%3C/svg%3E" />
-  <title>GeoAttend v6 — Cheerful 24/7 Medical HRMS</title>
+  <title>GeoAttend — Medical Workforce Platform</title>
   <style>
     :root {
-      --text: #2a223b;
-      --muted: #655c7a;
-      --border: #e5dcf5;
-      --surface: #ffffff;
-      --mint: #c9f7e1; --mint-deep: #146e4c;
-      --sky: #cce6ff; --sky-deep: #1b56a0;
-      --lavender: #e6d8ff; --lavender-deep: #5a32a3;
-      --peach: #ffe0c9; --peach-deep: #b04b12;
-      --butter: #fff0b3; --butter-deep: #8f6000;
-      --rose: #ffd6e4; --rose-deep: #b31b4d;
-      --radius: 22px;
-      --shadow: 0 8px 24px rgba(90, 50, 163, 0.10);
+      --bg: #f4f6f9;
+      --surface: #fcfcfd;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #edf0f4;
+      --border: #dfe4ec;
+      --border-strong: #c7d0dd;
+      --text: #1c2430;
+      --text-secondary: #526071;
+      --text-muted: #7c8a9d;
+      --accent: #2c3e50;
+      --accent-hover: #1f2d3b;
+      --accent-soft: #e9eef3;
+      --success: #1a7f5a;
+      --success-bg: #e7f6ef;
+      --warn: #9a6700;
+      --warn-bg: #fdf5e6;
+      --danger: #b4233b;
+      --danger-bg: #fcecee;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 6px rgba(28, 36, 48, 0.04);
+      --shadow-md: 0 10px 30px rgba(28, 36, 48, 0.07);
     }
+
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background: linear-gradient(135deg, #fff0e6 0%, #eafff5 48%, #edf2ff 100%);
-      background-attachment: fixed;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      font-size: 14.5px; line-height: 1.4;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
     .hidden { display: none !important; }
-    .err-banner { background: var(--rose); color: var(--rose-deep); padding: 10px 14px; font-size: 12px; font-weight: 700; text-align: center; }
 
-    /* Responsive App Container: Phone & Desktop */
+    /* Layout Shell */
     .app-shell {
-      max-width: 780px; margin: 0 auto; min-height: 100vh;
+      max-width: 960px; margin: 0 auto; min-height: 100vh;
       display: flex; flex-direction: column;
-      padding: 0 0 84px 0;
+      padding: 0 0 78px 0;
     }
-    @media (min-width: 640px) {
-      .app-shell { padding: 16px 16px 40px 16px; }
+    @media (min-width: 720px) {
+      .app-shell { padding: 20px 20px 48px 20px; }
     }
 
-    /* Header */
+    /* Top Header */
     .topbar {
-      background: #ffffff;
-      border-bottom: 2px solid var(--border);
-      padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
-    @media (min-width: 640px) {
-      .topbar { border-radius: 22px 22px 0 0; border: 2px solid var(--border); border-bottom: none; }
+    @media (min-width: 720px) {
+      .topbar { border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; border-bottom: none; }
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-title { font-weight: 900; font-size: 16px; color: var(--text); }
-    .topbar-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Navigation Tabs: Solid & Directly Clickable on Desktop & Mobile */
+    /* Primary Navigation Bar (Desktop Top / Mobile Bottom) */
     .nav-bar {
-      display: flex; flex-wrap: nowrap; gap: 6px;
-      background: #ffffff;
+      display: flex; gap: 4px;
+      background: var(--surface-elevated);
       padding: 8px 10px;
-      border-top: 2px solid var(--border);
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
-      box-shadow: 0 -4px 18px rgba(42, 34, 59, 0.12);
+      border-top: 1px solid var(--border);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
+      box-shadow: 0 -4px 16px rgba(28, 36, 48, 0.06);
     }
-    @media (min-width: 640px) {
+    @media (min-width: 720px) {
       .nav-bar {
         position: static;
-        border-top: 2px solid var(--border);
-        border-bottom: 2px solid var(--border);
-        border-left: 2px solid var(--border);
-        border-right: 2px solid var(--border);
-        border-radius: 0 0 22px 22px;
-        box-shadow: 0 6px 16px rgba(90, 50, 163, 0.08);
-        margin-bottom: 14px;
-        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 0 0 var(--radius) var(--radius);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 18px;
+        padding: 8px 12px;
       }
     }
     .nav-btn {
-      flex: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; padding: 9px 6px; border-radius: 14px;
-      font-size: 11px; font-weight: 800;
-      color: var(--muted);
-      background: #f8f5ff;
-      border: 2px solid transparent;
-      user-select: none;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 8px 6px; border-radius: 10px;
+      font-size: 11px; font-weight: 700; color: var(--text-secondary);
+      transition: background 0.15s, color 0.15s;
     }
-    .nav-btn:hover { background: var(--lavender); color: var(--lavender-deep); }
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--lavender), var(--sky));
-      color: #2f1a6b;
-      border-color: #a98ef0;
-      box-shadow: 0 3px 10px rgba(90, 50, 163, 0.16);
+    .nav-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+    @media (min-width: 720px) {
+      .nav-btn { flex-direction: row; gap: 7px; font-size: 13px; padding: 9px 12px; }
     }
 
+    /* Main Content & Cards */
     .main-pad { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-    @media (min-width: 640px) { .main-pad { padding: 4px 0 0 0; } }
+    @media (min-width: 720px) { .main-pad { padding: 0; gap: 16px; } }
 
     .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .card-mint { background: linear-gradient(135deg, #ffffff 0%, #d8f8e8 100%); border-color: #9be4c2; }
-    .card-sky { background: linear-gradient(135deg, #ffffff 0%, #d6ecff 100%); border-color: #9ccbff; }
-    .card-lav { background: linear-gradient(135deg, #ffffff 0%, #ece0ff 100%); border-color: #c8affc; }
-    .card-peach { background: linear-gradient(135deg, #ffffff 0%, #ffe6d4 100%); border-color: #f9bf96; }
-    .card-butter { background: linear-gradient(135deg, #ffffff 0%, #fff3bf 100%); border-color: #f5d873; }
-    .card-title { font-size: 15px; font-weight: 900; margin: 0 0 4px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .card-sub { font-size: 12px; color: var(--muted); margin: 0 0 10px 0; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0 0; }
 
-    .store-logo { width: 42px; height: 42px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(42,34,59,0.12); }
-    .store-logo-sm { width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
-    .avatar-sm { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(42,34,59,0.14); flex-shrink: 0; background: var(--lavender); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; color: var(--lavender-deep); }
+    /* Subtabs / Directory Pills */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .subtab {
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: var(--surface-subtle); color: var(--text-secondary);
+      border: 1px solid transparent; transition: all 0.15s;
+    }
+    .subtab:hover { border-color: var(--border-strong); color: var(--text); }
+    .subtab.active { background: var(--accent); color: #fff; }
 
-    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
-    .pill-green { background: var(--mint); color: var(--mint-deep); }
-    .pill-blue { background: var(--sky); color: var(--sky-deep); }
-    .pill-warn { background: var(--butter); color: var(--butter-deep); }
-    .pill-red { background: var(--rose); color: var(--rose-deep); }
-    .pill-lav { background: var(--lavender); color: var(--lavender-deep); }
-    .pill-gray { background: #f0ecf8; color: var(--muted); }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 16px; border-radius: 15px; font-weight: 800; font-size: 13.5px; transition: transform 0.08s; }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #27b980, #16875c); color: #fff; box-shadow: 0 4px 14px rgba(22, 135, 92, 0.28); }
-    .btn-accent { background: linear-gradient(135deg, #4f8ef7, #2b64c7); color: #fff; box-shadow: 0 4px 14px rgba(43, 100, 199, 0.25); }
-    .btn-soft { background: #f5f1fc; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-warn { background: var(--butter); color: var(--butter-deep); border: 1.5px solid #f2cf5b; }
-    .btn-danger { background: var(--rose); color: var(--rose-deep); border: 1.5px solid #f5a6be; }
-    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 12px; }
+    /* Controls */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 700; font-size: 13px;
+      transition: background 0.15s, transform 0.08s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-subtle); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #eed6a4; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #f2bcc6; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    .field { width: 100%; padding: 11px 12px; border-radius: 14px; border: 2px solid var(--border); background: #fff; color: var(--text); font-size: 14px; }
-    .field:focus { outline: none; border-color: #8c63e6; box-shadow: 0 0 0 3px var(--lavender); }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      font-size: 13.5px; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .grid2 { grid-template-columns: 1fr 1fr; } }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .row-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .kpi { border-radius: 18px; padding: 14px 8px; text-align: center; border: 2px solid transparent; }
-    .kpi-mint { background: var(--mint); color: var(--mint-deep); border-color: #96e4bf; }
-    .kpi-rose { background: var(--rose); color: var(--rose-deep); border-color: #f7a8c2; }
-    .kpi-butter { background: var(--butter); color: var(--butter-deep); border-color: #f5d367; }
-    .kpi-num { font-size: 24px; font-weight: 900; line-height: 1.1; }
-    .kpi-lbl { font-size: 11.5px; font-weight: 800; margin-top: 4px; }
+    /* KPIs */
+    .kpi { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: left; }
+    .kpi-num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 
-    .big-punch-btn { width: 100%; padding: 22px 16px; border-radius: 24px; font-size: 19px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #27c78a, #14855a); box-shadow: 0 10px 26px rgba(20, 133, 90, 0.30); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .big-punch-btn.out { background: linear-gradient(135deg, #f45b82, #c92652); box-shadow: 0 10px 26px rgba(201, 38, 82, 0.30); }
+    /* Badges & Avatars */
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: var(--success-bg); color: var(--success); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+    .pill-neutral { background: var(--surface-subtle); color: var(--text-secondary); }
 
-    .role-btn { padding: 13px 10px; border-radius: 16px; border: 2px solid var(--border); background: #fff; font-size: 13px; font-weight: 800; color: var(--text); text-align: center; }
-    .role-btn:hover { border-color: #b79ff2; background: #faf7ff; }
-    .role-btn.active { background: linear-gradient(135deg, var(--lavender), var(--sky)); border-color: #8c63e6; color: #2f1a6b; box-shadow: 0 4px 12px rgba(90, 50, 163, 0.16); }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--text-secondary); flex-shrink: 0; font-size: 13px;
+    }
 
-    .store-pick-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 16px; background: #fff; border: 2px solid var(--border); text-align: left; width: 100%; }
-    .store-pick-item:hover { background: #f2fff9; border-color: #7ee0b3; }
-    .store-pick-item.active { background: var(--mint); border-color: #2fb886; }
-    .store-pick-item.add-new { background: var(--butter); border-style: dashed; border-color: #e6be4c; color: var(--butter-deep); }
+    /* Role Selector Buttons on Login */
+    .role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 520px) { .role-grid { grid-template-columns: repeat(3, 1fr); } }
+    .role-btn {
+      padding: 11px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      font-size: 12.5px; font-weight: 700; color: var(--text-secondary); text-align: center;
+    }
+    .role-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .role-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .subtab { padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: #fff; color: var(--muted); border: 2px solid var(--border); }
-    .subtab:hover { background: var(--lavender); color: var(--lavender-deep); }
-    .subtab.active { background: linear-gradient(135deg, var(--lavender), var(--peach)); color: var(--text); border-color: #a98ef0; }
+    /* List Items */
+    .list-item {
+      padding: 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .list-item.inactive { background: #fbf4f5; border-color: #ebd0d5; opacity: 0.88; }
 
+    /* Punch Button */
+    .punch-btn {
+      width: 100%; padding: 20px; border-radius: 14px;
+      font-size: 17px; font-weight: 800; color: #fff;
+      background: var(--success);
+      box-shadow: 0 6px 18px rgba(26, 127, 90, 0.22);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .punch-btn.out { background: var(--danger); box-shadow: 0 6px 18px rgba(180, 35, 59, 0.22); }
+
+    /* Toggle Switch */
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: 13px; }
+    .toggle { width: 42px; height: 24px; border-radius: 999px; background: #cbd3de; position: relative; flex-shrink: 0; }
+    .toggle.on { background: var(--success); }
+    .toggle::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform 0.15s; }
+    .toggle.on::after { transform: translateX(18px); }
+
+    /* Calendar Grid */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-cell { min-height: 46px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
-    .cal-cell.ok { background: var(--mint); border-color: #7fdcb2; color: var(--mint-deep); }
+    .cal-cell { min-height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .cal-cell.ok { background: var(--success-bg); border-color: #a9dec7; color: var(--success); }
 
-    .list-item { padding: 12px; border-radius: 16px; background: #ffffff; border: 1.5px solid var(--border); font-size: 13px; }
-    .list-item.inactive-emp { background: #fff1f5; border-color: #f7b5c9; }
-    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #fff; border: 1.5px solid var(--border); font-weight: 700; }
-    .toggle { width: 46px; height: 26px; border-radius: 999px; background: #d5cce6; position: relative; flex-shrink: 0; }
-    .toggle.on { background: #22b37c; }
-    .toggle::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform 0.15s; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
-    .toggle.on::after { transform: translateX(20px); }
+    /* Modals & Toasts */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 36, 48, 0.45); z-index: 800; display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal-box { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; background: var(--surface-elevated); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); max-width: 92vw; text-align: center; pointer-events: none; box-shadow: var(--shadow-md); }
+    .toast.err { background: var(--danger); }
+    .toast.ok { background: var(--success); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(42, 34, 59, 0.45); z-index: 900; display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
-    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
-    .modal-box { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 18px 44px rgba(42,34,59,0.25); }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; background: #16875c; max-width: 92vw; text-align: center; pointer-events: none; box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
-    .toast.err { background: #c92652; }
-    .toast.warn { background: #b87406; }
-
-    .cam-wrap { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #141020; aspect-ratio: 3 / 4; max-height: 320px; border: 3px solid var(--border); }
+    /* Camera & QR Poster */
+    .cam-wrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #141921; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
     .cam-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scaleX(-1); }
     .cam-status-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
-    .cam-badge { padding: 7px 6px; border-radius: 12px; font-size: 10.5px; font-weight: 800; text-align: center; }
-    .cam-badge.ok { background: var(--mint); color: var(--mint-deep); }
-    .cam-badge.fail { background: var(--rose); color: var(--rose-deep); }
-    .cam-badge.wait { background: var(--butter); color: var(--butter-deep); }
-    .selfie-thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-    .qr-poster { border: 3px dashed #9d7ef0; border-radius: 22px; padding: 20px; text-align: center; background: #fff; }
-    .qr-poster img.qr-img { width: 220px; height: 220px; margin: 12px auto; display: block; }
+    .cam-badge { padding: 7px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; text-align: center; background: var(--surface-subtle); color: var(--text-secondary); }
+    .cam-badge.ok { background: var(--success-bg); color: var(--success); }
+    .cam-badge.fail { background: var(--danger-bg); color: var(--danger); }
+    .qr-poster { border: 2px dashed var(--border-strong); border-radius: 16px; padding: 24px; text-align: center; background: #fff; }
+    .qr-poster img { width: 220px; height: 220px; margin: 12px auto; display: block; }
     @media print {
       body * { visibility: hidden !important; }
       #qrPrintArea, #qrPrintArea * { visibility: visible !important; }
@@ -230,682 +268,70 @@
   <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js" defer></script>
 </head>
 <body>
-  <div id="globalErrorBanner" class="err-banner hidden"></div>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- SCREEN 1: PIN-ONLY LOGIN -->
+  <!-- SCREEN 1: DECLUTTERED LOGIN -->
   <div id="screen-setup" class="app-shell">
     <div class="topbar">
-      <div class="topbar-left">
-        <div class="store-logo" style="background:linear-gradient(135deg,#ffd6e4,#e6d8ff);color:#5a32a3;">✨</div>
+      <div class="brand">
+        <div class="brand-mark">GA</div>
         <div>
-          <div class="topbar-title">GeoAttend <span class="pill pill-green">v6</span></div>
-          <div class="topbar-sub">Cheerful 24/7 Medical HRMS</div>
+          <div class="brand-title">GeoAttend</div>
+          <div class="brand-sub">Workforce Attendance &amp; HR Suite</div>
         </div>
       </div>
+      <span class="pill pill-neutral">v6.2</span>
     </div>
-    <div class="main-pad">
-      <div class="card card-lav stack">
-        <div class="card-title">1. Role Selector</div>
-        <div class="grid2" id="setupRoleButtons"></div>
-      </div>
-      <div class="card card-mint stack">
-        <div class="card-title">2. Store Selector</div>
-        <div class="stack" id="setupStorePickList"></div>
-      </div>
-      <div class="card card-sky stack">
-        <div class="card-title">3. Enter Unique PIN &amp; Sign In</div>
-        <p class="card-sub">No username needed. Once logged in, this device remembers your role &amp; store until cache is cleared.</p>
-        <input id="setupLoginPin" type="password" inputmode="numeric" class="field" placeholder="Enter your PIN" autocomplete="off" />
-        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Sign In ✨</button>
-        <button type="button" class="btn btn-soft btn-sm btn-full" onclick="openBuddyLoginModal()">👥 Buddy Punch (Not Saved)</button>
+    <div class="main-pad" style="max-width:520px;width:100%;margin:24px auto;">
+      <div class="card stack">
+        <div>
+          <h2 class="card-title">Sign in</h2>
+          <p class="card-sub">Select your role, confirm your facility, and enter your unique PIN.</p>
+        </div>
+        <div>
+          <label class="label">Role</label>
+          <div class="role-grid" id="setupRoleButtons"></div>
+        </div>
+        <div id="setupStoreWrap">
+          <label class="label">Facility / Store</label>
+          <div id="setupActiveStoreTab" class="list-item" style="background:var(--accent-soft);border-color:var(--border-strong);padding:10px 12px;margin-bottom:6px;"></div>
+          <div id="setupOtherStoresWrap" class="hidden">
+            <select id="setupStoreDropdown" class="field" onchange="pickSetupStore(this.value)"></select>
+          </div>
+        </div>
+        <div>
+          <label class="label">PIN</label>
+          <input id="setupLoginPin" type="password" inputmode="numeric" class="field" placeholder="Enter your PIN" autocomplete="off" />
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Continue</button>
+        <button type="button" class="btn btn-outline btn-sm btn-full" onclick="openBuddyLoginModal()">Buddy Punch (Quick Camera)</button>
       </div>
     </div>
   </div>
 
-  <!-- SCREEN 2: PIN-UNLOCK -->
+  <!-- SCREEN 2: DEVICE LOCK -->
   <div id="screen-pinlock" class="app-shell hidden">
     <div class="topbar">
-      <div class="topbar-left"><div id="lockTopLogo"></div><div><div class="topbar-title" id="lockTopName">Saved Profile</div><div class="topbar-sub" id="lockTopRole">Locked</div></div></div>
-      <button type="button" class="pill pill-gray" onclick="switchAccount()">Switch User</button>
+      <div class="brand">
+        <div class="brand-mark">GA</div>
+        <div><div class="brand-title" id="lockTopName">Profile Locked</div><div class="brand-sub" id="lockTopRole">Enter PIN to resume</div></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="switchAccount()">Switch Account</button>
     </div>
-    <div class="main-pad">
-      <div class="card card-sky stack" style="text-align:center;">
-        <div style="font-size:36px;">🔐</div>
-        <div class="card-title" style="justify-content:center;">Enter Your PIN</div>
-        <input id="unlockPinInput" type="password" inputmode="numeric" class="field" placeholder="Enter PIN" style="text-align:center;font-size:20px;letter-spacing:0.3em;" />
-        <button type="button" class="btn btn-primary btn-full" onclick="unlockWithPin()">Unlock Profile</button>
+    <div class="main-pad" style="max-width:420px;width:100%;margin:40px auto;">
+      <div class="card stack" style="text-align:center;">
+        <div class="card-title" style="justify-content:center;">Unlock Session</div>
+        <input id="unlockPinInput" type="password" inputmode="numeric" class="field" placeholder="PIN" style="text-align:center;font-size:18px;letter-spacing:0.25em;" />
+        <button type="button" class="btn btn-primary btn-full" onclick="unlockWithPin()">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- SCREEN 3: EMPLOYEE APP -->
+  <!-- SCREEN 3: EMPLOYEE PORTAL -->
   <div id="screen-employee" class="app-shell hidden">
     <div class="topbar">
-      <div class="topbar-left"><div id="empTopLogo"></div><div><div class="topbar-title" id="empTopName">Employee</div><div class="topbar-sub" id="empTopStore">Store</div></div></div>
-      <button type="button" class="pill pill-gray" onclick="lockDevice()">Lock</button>
-    </div>
-    <nav class="nav-bar">
-      <button type="button" class="nav-btn active" id="enav-home" onclick="switchEmpTab('home')">🏠<span>Home</span></button>
-      <button type="button" class="nav-btn" id="enav-calendar" onclick="switchEmpTab('calendar')">📅<span>Calendar</span></button>
-      <button type="button" class="nav-btn" id="enav-profile" onclick="switchEmpTab('profile')">👤<span>Profile</span></button>
-    </nav>
-    <main id="emp-tab-home" class="main-pad">
-      <div class="card card-mint stack">
-        <div class="row">
-          <div><div style="font-size:12px;color:var(--muted);" id="empLiveDate">Today</div><div style="font-size:22px;font-weight:900;" id="empLiveClock">--:--</div></div>
-          <select id="empShiftSelect" class="field" style="width:auto;" onchange="changeEmpShift(this.value)"></select>
-        </div>
-        <button type="button" id="empPunchBtn" class="big-punch-btn" onclick="openSelfieQRPunchModal()">
-          <span id="empPunchBtnTitle">📸 PUNCH IN</span>
-          <span style="font-size:12px;font-weight:600;">Face + Wall QR + Geofence (1 Step)</span>
-        </button>
-        <div class="grid2">
-          <button type="button" class="btn btn-soft btn-sm" onclick="openHandoverModal()">📝 Handover</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="openBuddyLoginModal()">👥 Buddy Punch</button>
-        </div>
+      <div class="brand">
+        <div class="brand-mark" id="empTopInitials">EM</div>
+        <div><div class="brand-title" id="empTopName">Employee</div><div class="brand-sub" id="empTopStore">Facility</div></div>
       </div>
-    </main>
-    <main id="emp-tab-calendar" class="main-pad hidden">
-      <div class="card card-sky stack"><input type="month" id="empCalMonth" class="field" style="width:auto;" onchange="renderEmpCalendar()" /><div class="cal-grid" id="empCalGrid"></div></div>
-    </main>
-    <main id="emp-tab-profile" class="main-pad hidden">
-      <div class="card card-lav stack"><div class="card-title">My Profile <span class="pill pill-gray">Photo: Admin Only</span></div><div id="empProfileInfo" class="stack"></div></div>
-      <div class="card card-peach stack">
-        <div class="card-title">Change My PIN (Optional)</div>
-        <form onsubmit="empChangeOwnPin(event)" class="stack">
-          <input id="ecpOld" type="password" inputmode="numeric" class="field" placeholder="Current PIN" required />
-          <input id="ecpNew" type="password" inputmode="numeric" class="field" placeholder="New Unique PIN" required />
-          <button type="submit" class="btn btn-primary btn-sm btn-full">Update My PIN</button>
-        </form>
-      </div>
-    </main>
-  </div>
-
-  <!-- SCREEN 4: MANAGEMENT -->
-  <div id="screen-mgr" class="app-shell hidden">
-    <div class="topbar">
-      <div class="topbar-left"><div id="mgrTopLogo"></div><div><div class="topbar-title" id="mgrTopName">Dashboard</div><div class="topbar-sub" id="mgrTopRole">Role</div></div></div>
-      <button type="button" class="pill pill-gray" onclick="lockDevice()">Lock</button>
-    </div>
-    <nav class="nav-bar">
-      <button type="button" class="nav-btn active" id="mnav-home" onclick="switchMgrTab('home')">🏠<span>Home</span></button>
-      <button type="button" class="nav-btn" id="mnav-stores" onclick="switchMgrTab('stores')">🏪<span>Stores</span></button>
-      <button type="button" class="nav-btn" id="mnav-calendar" onclick="switchMgrTab('calendar')">📅<span>Cal</span></button>
-      <button type="button" class="nav-btn" id="mnav-hr" onclick="switchMgrTab('hr')">👥<span>HR</span></button>
-      <button type="button" class="nav-btn" id="mnav-finance" onclick="switchMgrTab('finance')">💰<span>Finance</span></button>
-      <button type="button" class="nav-btn" id="mnav-masters" onclick="switchMgrTab('masters')">⚙️<span>Masters</span></button>
-    </nav>
-    <main id="mgr-tab-home" class="main-pad">
-      <div class="grid3">
-        <div class="kpi kpi-mint"><div class="kpi-num" id="kpiIn">0</div><div class="kpi-lbl">In / Active</div></div>
-        <div class="kpi kpi-rose"><div class="kpi-num" id="kpiLate">0</div><div class="kpi-lbl">Late</div></div>
-        <div class="kpi kpi-butter"><div class="kpi-num" id="kpiPending">0</div><div class="kpi-lbl">Approvals</div></div>
-      </div>
-      <div class="card card-sky stack"><div class="card-title">Live Attendance (Today)</div><div id="mgrLiveList" class="stack"></div></div>
-    </main>
-    <main id="mgr-tab-stores" class="main-pad hidden">
-      <div class="card card-mint stack"><div class="card-title">My Permitted Stores</div><div id="mgrPermittedStoresList" class="stack"></div></div>
-    </main>
-    <main id="mgr-tab-calendar" class="main-pad hidden">
-      <div class="card card-sky stack"><input type="month" id="mgrCalMonth" class="field" style="width:auto;" onchange="renderMgrCalendar()" /><div class="cal-grid" id="mgrCalGrid"></div></div>
-      <div class="card card-peach stack"><div class="card-title">Recent Handovers</div><div id="mgrHandoverList" class="stack"></div></div>
-    </main>
-    <main id="mgr-tab-hr" class="main-pad hidden">
-      <div class="card card-mint stack">
-        <div class="card-title">Staff Directory <button type="button" class="btn btn-primary btn-sm" onclick="openAddEmpModal()">+ Add Staff</button></div>
-        <p class="card-sub">Unique PINs enforced per role &amp; store. Only Administration can upload Profile Photos.</p>
-        <div id="mgrStaffList" class="stack"></div>
-      </div>
-      <div class="card card-lav stack" id="mgrLeadersCard">
-        <div class="card-title">Leaders &amp; Supervisors <button type="button" class="btn btn-accent btn-sm" id="btnAddLeader" onclick="openAddLeaderModal()">+ Add Leader</button></div>
-        <div id="mgrLeadersList" class="stack"></div>
-      </div>
-    </main>
-    <main id="mgr-tab-finance" class="main-pad hidden">
-      <div class="card card-butter stack"><div class="card-title">Payroll &amp; EPFO PF</div><div id="finList" class="stack"></div></div>
-    </main>
-    <main id="mgr-tab-masters" class="main-pad hidden">
-      <div class="subtabs">
-        <button type="button" class="subtab active" id="subtab-stores" onclick="switchMasterSub('stores')">Stores</button>
-        <button type="button" class="subtab" id="subtab-security" onclick="switchMasterSub('security')">Security &amp; PIN</button>
-        <button type="button" class="subtab" id="subtab-flags" onclick="switchMasterSub('flags')">Toggles</button>
-      </div>
-      <div id="msub-stores" class="card card-mint stack">
-        <div class="card-title">Stores, Logos &amp; Wall QR <button type="button" class="btn btn-primary btn-sm" onclick="openAddStoreModal()">+ Add Store</button></div>
-        <div id="storesMasterList" class="stack"></div>
-      </div>
-      <div id="msub-security" class="card card-peach stack hidden">
-        <div class="card-title">Super Admin PIN</div>
-        <form onsubmit="changeSuperAdminPin(event)" class="stack">
-          <input id="secOldPin" type="password" inputmode="numeric" class="field" placeholder="Current PIN" required />
-          <input id="secNewPin" type="password" inputmode="numeric" class="field" placeholder="New PIN (4–8 digits)" required />
-          <input id="secConfirmPin" type="password" inputmode="numeric" class="field" placeholder="Confirm New PIN" required />
-          <button type="submit" class="btn btn-primary btn-full">Update Super Admin PIN</button>
-        </form>
-      </div>
-      <div id="msub-flags" class="card card-lav stack hidden">
-        <div class="card-title">Master Feature Toggles</div>
-        <div id="flagsMasterList" class="stack"></div>
-      </div>
-    </main>
-  </div>
-
-  <!-- MODAL -->
-  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
-    <div class="modal-box" id="modalBox"></div>
-  </div>
-
-  <script>
-    window.onerror = function(msg, src, line) {
-      var b = document.getElementById('globalErrorBanner');
-      if (b) { b.textContent = 'App Error: ' + msg + ' (Line ' + line + ')'; b.classList.remove('hidden'); }
-      return false;
-    };
-
-    var STORAGE_KEY = 'geoattend_v6_state_v1';
-    var SESSION_KEY = 'geoattend_v6_session_local';
-    var DEFAULT_ADMIN_PIN = '9189';
-    var ADD_NEW_STORE_VAL = '__ADD_NEW_STORE__';
-    var FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model';
-    var state = null, selectedStoreId = '', selectedRole = 'EMPLOYEE';
-    var camStream = null, faceModelsLoaded = false, liveGeoOk = false;
-
-    var ROLE_RANK = { EMPLOYEE: 1, SUPERVISOR: 2, PARTNER: 3, MANAGING_PARTNER: 4, SUPER_ADMIN: 5 };
-    function canEditRole(targetRole) {
-      var myRank = ROLE_RANK[state.setup.role] || 0;
-      return myRank === 5 || myRank > (ROLE_RANK[targetRole] || 99);
-    }
-    function canDisableStaff() {
-      var r = state.setup.role;
-      return (r === 'SUPER_ADMIN' || r === 'MANAGING_PARTNER' || r === 'PARTNER') || (r === 'SUPERVISOR' && flagOn('allowSupervisorDisableStaff'));
-    }
-    function flagOn(k) { return !!(state && state.flags && state.flags[k]); }
-    function isStoreEnabled(s) { return !!s && s.enabled !== false; }
-    function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-    function thisMonthISO() { return todayISO().slice(0, 7); }
-    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-    function showToast(msg, kind) {
-      var t = document.getElementById('toast');
-      if (!t) return;
-      t.textContent = msg; t.className = 'toast' + (kind ? ' ' + kind : '');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 3500);
-    }
-    function openModal(html) { document.getElementById('modalBox').innerHTML = html; document.getElementById('modalBackdrop').classList.remove('hidden'); }
-    function closeModal() { stopCamera(); document.getElementById('modalBackdrop').classList.add('hidden'); document.getElementById('modalBox').innerHTML = ''; }
-    function makeStoreNick(name) {
-      var w = String(name || '').trim().split(/\s+/).filter(Boolean);
-      return !w.length ? 'STR' : (w.length === 1 ? w[0].slice(0, 3).toUpperCase() : w.slice(0, 4).map(function(x) { return x[0]; }).join('').toUpperCase());
-    }
-    function isPinUniqueForRoleAndStore(role, storeIds, pin, excludeId) {
-      var p = String(pin || '').trim(); if (!p) return false;
-      var targets = Array.isArray(storeIds) && storeIds.length ? storeIds : ['ALL'];
-      var shares = function(os) {
-        var o = Array.isArray(os) && os.length ? os : ['ALL'];
-        return targets.indexOf('ALL') !== -1 || o.indexOf('ALL') !== -1 || targets.some(function(id) { return o.indexOf(id) !== -1; });
-      };
-      if (role === 'EMPLOYEE') return !state.employees.some(function(e) { return e.id !== excludeId && String(e.pin) === p && shares(e.stores); });
-      return !state.leaders.some(function(l) { return l.id !== excludeId && l.role === role && String(l.pin) === p && shares(l.stores); });
-    }
-    function calcDistanceMeters(lat1, lng1, lat2, lng2) {
-      var R = 6371000, r = function(v) { return v * Math.PI / 180; };
-      var dLat = r(lat2 - lat1), dLng = r(lng2 - lng1);
-      var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
-      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-    }
-    function fillStoreGPS(latId, lngId, statusId) {
-      var st = document.getElementById(statusId);
-      if (!navigator.geolocation) { if (st) st.textContent = 'GPS not supported on this device.'; showToast('GPS not supported', 'err'); return; }
-      if (st) st.textContent = 'Getting exact GPS location…';
-      navigator.geolocation.getCurrentPosition(
-        function(pos) {
-          var lat = Number(pos.coords.latitude.toFixed(6)), lng = Number(pos.coords.longitude.toFixed(6)), acc = Math.round(pos.coords.accuracy || 0);
-          document.getElementById(latId).value = lat; document.getElementById(lngId).value = lng;
-          if (st) st.textContent = 'Captured: ' + lat + ', ' + lng + (acc ? ' (±' + acc + 'm accuracy)' : '');
-          showToast('Branch GPS captured!');
-        },
-        function() { if (st) st.textContent = 'Could not get GPS. Allow Location permission.'; showToast('GPS failed', 'err'); },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-      );
-    }
-    function stopCamera() { if (camStream) { camStream.getTracks().forEach(function(tr) { tr.stop(); }); camStream = null; } }
-    function renderStoreLogoHtml(s, cls) {
-      var c = 'store-logo' + (cls ? ' ' + cls : '');
-      if (!s) return '<div class="' + c + '" style="background:#e6d8ff;color:#5a32a3;">✨</div>';
-      return '<div class="' + c + '" style="background:' + esc(s.bgColor || '#c9f7e1') + ';color:' + esc(s.fgColor || '#146e4c') + ';">' + esc(s.logo || s.nickname || '🏥') + '</div>';
-    }
-
-    function loadFaceModels() {
-      if (faceModelsLoaded || typeof faceapi === 'undefined') return Promise.resolve(faceModelsLoaded);
-      return Promise.all([
-        faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
-        faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
-        faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
-      ]).then(function() { faceModelsLoaded = true; return true; }).catch(function() { return false; });
-    }
-    function computeFaceDescriptorFromDataUrl(dataUrl) {
-      if (!dataUrl) return Promise.resolve(null);
-      return loadFaceModels().then(function(ok) {
-        if (!ok) return null;
-        return new Promise(function(resolve) {
-          var img = new Image();
-          img.onload = function() {
-            faceapi.detectSingleFace(img, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor()
-              .then(function(res) { resolve(res ? Array.from(res.descriptor) : null); }).catch(function() { resolve(null); });
-          };
-          img.onerror = function() { resolve(null); };
-          img.src = dataUrl;
-        });
-      });
-    }
-
-    function defaultSession() { return { loggedIn: false, locked: false, role: null, storeId: '', empId: null, leaderId: null }; }
-    function defaultState() {
-      return {
-        superAdminPin: DEFAULT_ADMIN_PIN, setup: defaultSession(),
-        flags: { gpsGeofence: true, allowSupervisorDisableStaff: true },
-        stores: [
-          { id: 'STORE_MAIN', name: 'Sree Havisha Hospital', nickname: 'SHH', logo: '🏥', bgColor: '#c9f7e1', fgColor: '#146e4c', landmark: 'Main Road, Avanigadda', lat: 16.0215, lng: 80.9195, radius: 60, enabled: true },
-          { id: 'STORE_PHARM', name: 'Pharmacy Branch 2', nickname: 'PB2', logo: '💊', bgColor: '#cce6ff', fgColor: '#1b56a0', landmark: 'Beside Bus Stand, Avanigadda', lat: 16.0242, lng: 80.9220, radius: 60, enabled: true }
-        ],
-        shifts: [{ id: 'SHF_DAY', name: 'Day Shift', start: '10:00', end: '20:00' }, { id: 'SHF_NIGHT', name: 'Night Shift', start: '20:00', end: '10:00' }],
-        leaders: [
-          { id: 'LDR_SUP1', role: 'SUPERVISOR', name: 'G. Ramesh Kumar', pin: '1111', stores: ['STORE_MAIN'], active: true },
-          { id: 'LDR_PTR1', role: 'PARTNER', name: 'Dr. S. Kavitha', pin: '2222', stores: ['ALL'], active: true },
-          { id: 'LDR_MP1', role: 'MANAGING_PARTNER', name: 'Dr. M. Prasad', pin: '3333', stores: ['ALL'], active: true }
-        ],
-        employees: [
-          { id: 'EMP01', name: 'K. Anitha Reddy', designation: 'Staff Nurse', pin: '1111', profilePic: '', faceDescriptor: null, stores: ['STORE_MAIN', 'STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 24000, active: true },
-          { id: 'EMP02', name: 'P. Venkatesh', designation: 'Pharmacist', pin: '2222', profilePic: '', faceDescriptor: null, stores: ['STORE_PHARM'], shiftId: 'SHF_DAY', baseSalary: 28000, active: true }
-        ],
-        logs: [], handovers: []
-      };
-    }
-
-    function saveSessionLocal() { try { localStorage.setItem(SESSION_KEY, JSON.stringify(state.setup)); } catch (e) {} }
-    function loadSessionLocal() { try { var r = localStorage.getItem(SESSION_KEY); if (r) return JSON.parse(r); } catch (e) {} return defaultSession(); }
-
-    var cloudRef = null, isSyncingFromCloud = false;
-    function initCloudSync() {
-      try {
-        if (typeof firebase === 'undefined' || !window.__firebase_config) return;
-        var cfg = JSON.parse(window.__firebase_config);
-        if (!firebase.apps.length) firebase.initializeApp(cfg);
-        cloudRef = firebase.firestore().collection('apps').doc(window.__app_id || 'geoattend-prod');
-        firebase.auth().signInAnonymously().then(function() {
-          cloudRef.onSnapshot(function(snap) {
-            if (!snap.exists) { var c = JSON.parse(JSON.stringify(state)); delete c.setup; cloudRef.set({ json: JSON.stringify(c), updatedAt: Date.now() }); return; }
-            var d = snap.data(); if (!d || !d.json) return;
-            isSyncingFromCloud = true;
-            try { var myS = state.setup, inc = JSON.parse(d.json); if (inc && Array.isArray(inc.stores)) { inc.setup = myS; state = inc; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } } catch (e) {}
-            isSyncingFromCloud = false;
-          });
-        }).catch(function() {});
-      } catch (e) {}
-    }
-
-    function loadState() {
-      try { var raw = localStorage.getItem(STORAGE_KEY); if (raw) state = JSON.parse(raw); } catch (e) {}
-      if (!state || !Array.isArray(state.stores)) state = defaultState();
-      if (!state.superAdminPin) state.superAdminPin = DEFAULT_ADMIN_PIN;
-      if (!state.flags) state.flags = defaultState().flags;
-      state.setup = loadSessionLocal();
-      setTimeout(initCloudSync, 800);
-    }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      if (cloudRef && !isSyncingFromCloud) {
-        try { var c = JSON.parse(JSON.stringify(state)); delete c.setup; cloudRef.set({ json: JSON.stringify(c), updatedAt: Date.now() }, { merge: true }).catch(function() {}); } catch (e) {}
-      }
-    }
-
-    // ---- LOGIN ----
-    function renderSetup() {
-      var vis = (selectedRole === 'SUPER_ADMIN') ? state.stores : state.stores.filter(isStoreEnabled);
-      if (!selectedStoreId || (!vis.some(function(s) { return s.id === selectedStoreId; }) && selectedStoreId !== ADD_NEW_STORE_VAL)) {
-        selectedStoreId = (vis[0] && vis[0].id) || '';
-      }
-      var roles = [{ k: 'EMPLOYEE', l: 'Employee' }, { k: 'SUPERVISOR', l: 'Supervisor' }, { k: 'PARTNER', l: 'Partner' }, { k: 'MANAGING_PARTNER', l: 'Managing Partner' }, { k: 'SUPER_ADMIN', l: 'Super Admin' }];
-      document.getElementById('setupRoleButtons').innerHTML = roles.map(function(r) {
-        return '<button type="button" class="role-btn ' + (selectedRole === r.k ? 'active' : '') + '" onclick="pickSetupRole(\'' + r.k + '\')">' + r.l + '</button>';
-      }).join('');
-      var html = vis.map(function(s) {
-        var nick = s.nickname || makeStoreNick(s.name), active = selectedStoreId === s.id;
-        return '<button type="button" class="store-pick-item ' + (active ? 'active' : '') + '" onclick="pickSetupStore(\'' + esc(s.id) + '\')"><div class="topbar-left">' + renderStoreLogoHtml(s, 'store-logo-sm') + '<div><strong>' + esc(nick) + '</strong> — ' + esc(s.name) + '</div></div>' + (active ? '<span class="pill pill-green">✓</span>' : '') + '</button>';
-      });
-      if (selectedRole === 'SUPER_ADMIN') html.push('<button type="button" class="store-pick-item add-new ' + (selectedStoreId === ADD_NEW_STORE_VAL ? 'active' : '') + '" onclick="pickSetupStore(\'' + ADD_NEW_STORE_VAL + '\')"><strong>➕ Add New Store</strong></button>');
-      document.getElementById('setupStorePickList').innerHTML = html.join('');
-    }
-    function pickSetupRole(r) { selectedRole = r; renderSetup(); }
-    function pickSetupStore(id) { selectedStoreId = id; renderSetup(); }
-
-    function handleLogin() {
-      var pin = (document.getElementById('setupLoginPin').value || '').trim();
-      if (!pin) { showToast('Enter your PIN', 'warn'); return; }
-      if (selectedRole === 'SUPER_ADMIN') {
-        if (pin !== String(state.superAdminPin)) { showToast('Invalid Super Admin PIN', 'err'); return; }
-        var addNew = (selectedStoreId === ADD_NEW_STORE_VAL || !selectedStoreId);
-        state.setup = { loggedIn: true, locked: false, role: 'SUPER_ADMIN', storeId: addNew ? ((state.stores[0] && state.stores[0].id) || '') : selectedStoreId, empId: null, leaderId: 'SUPER_ADMIN' };
-        saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp();
-        if (addNew) { switchMgrTab('masters'); switchMasterSub('stores'); openAddStoreModal(); }
-        return;
-      }
-      if (selectedRole === 'EMPLOYEE') {
-        var emp = state.employees.find(function(e) { return e.active !== false && String(e.pin) === pin; });
-        if (!emp) { showToast('PIN not found or account disabled', 'err'); return; }
-        state.setup = { loggedIn: true, locked: false, role: 'EMPLOYEE', storeId: selectedStoreId, empId: emp.id, leaderId: null };
-        saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp(); return;
-      }
-      var ldr = state.leaders.find(function(l) { return l.active !== false && l.role === selectedRole && String(l.pin) === pin; });
-      if (!ldr) { showToast('Invalid PIN for ' + selectedRole, 'err'); return; }
-      state.setup = { loggedIn: true, locked: false, role: selectedRole, storeId: selectedStoreId, empId: null, leaderId: ldr.id };
-      saveSessionLocal(); document.getElementById('setupLoginPin').value = ''; routeApp();
-    }
-    function lockDevice() { state.setup.locked = true; saveSessionLocal(); routeApp(); }
-    function switchAccount() { state.setup = defaultSession(); saveSessionLocal(); routeApp(); }
-    function unlockWithPin() {
-      var pin = (document.getElementById('unlockPinInput').value || '').trim();
-      if (state.setup.role === 'SUPER_ADMIN' && pin === String(state.superAdminPin)) { state.setup.locked = false; saveSessionLocal(); routeApp(); return; }
-      if (state.setup.role === 'EMPLOYEE' && state.employees.some(function(e) { return e.id === state.setup.empId && e.active !== false && String(e.pin) === pin; })) { state.setup.locked = false; saveSessionLocal(); routeApp(); return; }
-      if (state.leaders.some(function(l) { return l.id === state.setup.leaderId && l.active !== false && String(l.pin) === pin; })) { state.setup.locked = false; saveSessionLocal(); routeApp(); return; }
-      showToast('Wrong PIN or disabled', 'err');
-    }
-
-    function routeApp() {
-      try {
-        ['screen-setup', 'screen-pinlock', 'screen-employee', 'screen-mgr'].forEach(function(id) { document.getElementById(id).classList.add('hidden'); });
-        if (!state.setup || !state.setup.loggedIn) { document.getElementById('screen-setup').classList.remove('hidden'); renderSetup(); return; }
-        if (state.setup.locked) { document.getElementById('screen-pinlock').classList.remove('hidden'); return; }
-        if (state.setup.role === 'EMPLOYEE') { document.getElementById('screen-employee').classList.remove('hidden'); initEmployeeView(); }
-        else { document.getElementById('screen-mgr').classList.remove('hidden'); initMgrView(); }
-      } catch (e) {
-        state.setup = defaultSession(); saveSessionLocal();
-        document.getElementById('screen-setup').classList.remove('hidden'); renderSetup();
-      }
-    }
-
-    // ---- WALL QR + CAPTURE-ONCE SELFIE / FACE / GEOFENCE ----
-    function openWallQRModal(storeId) {
-      var s = state.stores.find(function(x) { return x.id === storeId; }); if (!s) return;
-      var nick = s.nickname || makeStoreNick(s.name);
-      var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=' + encodeURIComponent('GEOATTEND|' + s.id + '|' + nick);
-      openModal('<div class="card-title no-print">Wall QR — ' + esc(nick) + ' <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
-        '<div id="qrPrintArea" class="qr-poster"><div style="font-size:20px;font-weight:900;">' + esc(nick) + ' — ' + esc(s.name) + '</div><img class="qr-img" src="' + qrUrl + '" alt="Wall QR" /><div>Stand in front of this QR for Face-Match Punch</div></div>' +
-        '<div class="grid2 no-print" style="margin-top:12px;"><button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print</button><button type="button" class="btn btn-soft" onclick="closeModal()">Done</button></div>');
-    }
-    function openBuddyLoginModal() {
-      openModal('<div class="card-title">Buddy Punch (PIN Only) <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="submitBuddyLoginPunch(event)" class="stack"><input id="blPin" type="password" inputmode="numeric" class="field" placeholder="Co-worker PIN" required /><button type="submit" class="btn btn-primary btn-full">Open Camera</button></form>');
-    }
-    function submitBuddyLoginPunch(ev) {
-      ev.preventDefault(); var pin = (document.getElementById('blPin').value || '').trim();
-      var emp = state.employees.find(function(e) { return e.active !== false && String(e.pin) === pin; });
-      if (!emp) { showToast('Invalid PIN or disabled', 'err'); return; }
-      closeModal(); openSelfieQRPunchModal(emp.id, selectedStoreId || (state.stores[0] && state.stores[0].id), true);
-    }
-    function openSelfieQRPunchModal(overrideEmpId, overrideStoreId, fromBuddy) {
-      var emp = overrideEmpId ? state.employees.find(function(e) { return e.id === overrideEmpId; }) : getEmp();
-      if (!emp || emp.active === false) { showToast('Account disabled.', 'err'); return; }
-      if (!emp.profilePic) { showToast('Ask Administration to upload your Profile Photo first.', 'err'); return; }
-      var store = state.stores.find(function(s) { return s.id === (overrideStoreId || state.setup.storeId); }) || state.stores[0];
-      var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
-      var action = open ? 'PUNCH OUT' : 'PUNCH IN';
-      liveGeoOk = !flagOn('gpsGeofence');
-      openModal('<div class="card-title">' + action + ' — ' + esc(store.nickname || '') + ' <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div>' +
-        '<div class="cam-wrap"><video id="punchVideo" autoplay playsinline muted></video></div>' +
-        '<div class="cam-status-bar"><div id="geoBadge" class="cam-badge wait">📍 GPS…</div><div id="qrBadge" class="cam-badge wait">📷 On Capture</div><div id="faceBadge" class="cam-badge wait">🧑 On Capture</div></div>' +
-        '<button type="button" id="capturePunchBtn" class="btn btn-primary btn-full" disabled onclick="captureSelfieAndPunch(\'' + emp.id + '\',\'' + store.id + '\',' + (fromBuddy ? 'true' : 'false') + ')">📸 Capture &amp; Verify ' + action + '</button>');
-      if (flagOn('gpsGeofence') && navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function(pos) {
-          var d = calcDistanceMeters(pos.coords.latitude, pos.coords.longitude, Number(store.lat), Number(store.lng));
-          liveGeoOk = d <= (Number(store.radius) || 60);
-          var g = document.getElementById('geoBadge'); if (g) { g.className = 'cam-badge ' + (liveGeoOk ? 'ok' : 'fail'); g.textContent = liveGeoOk ? '📍 ' + d + 'm' : '⛔ ' + d + 'm'; }
-          var b = document.getElementById('capturePunchBtn'); if (b) b.disabled = !liveGeoOk;
-        }, function() { var g = document.getElementById('geoBadge'); if (g) { g.className = 'cam-badge fail'; g.textContent = '⛔ GPS Off'; } });
-      } else {
-        liveGeoOk = true;
-        var g = document.getElementById('geoBadge'); if (g) { g.className = 'cam-badge ok'; g.textContent = '📍 Off'; }
-        var b = document.getElementById('capturePunchBtn'); if (b) b.disabled = false;
-      }
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } }, audio: false })
-          .then(function(stream) { camStream = stream; var v = document.getElementById('punchVideo'); if (v) v.srcObject = stream; }).catch(function() {});
-      }
-    }
-    function captureSelfieAndPunch(empId, storeId, fromBuddy) {
-      if (!liveGeoOk) { showToast('Outside geofence.', 'err'); return; }
-      var emp = state.employees.find(function(e) { return e.id === empId; }), vid = document.getElementById('punchVideo');
-      if (!emp || !vid || !vid.videoWidth) { showToast('Camera not ready.', 'warn'); return; }
-      var btn = document.getElementById('capturePunchBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Verifying…'; }
-      var canvas = document.createElement('canvas'); canvas.width = 320; canvas.height = 240;
-      canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
-      var selfieData = canvas.toDataURL('image/jpeg', 0.65);
-      var qrCheck = ('BarcodeDetector' in window)
-        ? new BarcodeDetector({ formats: ['qr_code'] }).detect(canvas).then(function(codes) { return codes && codes.some(function(c) { return String(c.rawValue || '').indexOf('GEOATTEND|' + storeId + '|') === 0; }); }).catch(function() { return false; })
-        : Promise.resolve(true);
-      var faceCheck = (emp.faceDescriptor && Array.isArray(emp.faceDescriptor))
-        ? loadFaceModels().then(function(ok) {
-            if (!ok) return false;
-            return faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor()
-              .then(function(res) { return res ? faceapi.euclideanDistance(new Float32Array(emp.faceDescriptor), res.descriptor) < 0.55 : false; });
-          })
-        : Promise.resolve(true);
-      Promise.all([qrCheck, faceCheck]).then(function(res) {
-        if (!res[0] || !res[1]) {
-          if (btn) { btn.disabled = false; btn.textContent = '📸 Retry Capture'; }
-          showToast(!res[0] ? 'Wall QR not detected behind you.' : 'Face does not match profile photo.', 'err');
-          return;
-        }
-        stopCamera(); closeModal();
-        var open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
-        if (open) { open.outTs = Date.now(); open.outSelfie = selfieData; showToast(emp.name + ' punched OUT ✅'); }
-        else { state.logs.unshift({ id: 'LOG_' + Date.now(), empId: emp.id, empName: emp.name, storeId: storeId, shiftDate: todayISO(), inTs: Date.now(), outTs: null, inSelfie: selfieData }); showToast(emp.name + ' punched IN ✅'); }
-        saveState(); if (!fromBuddy) renderEmpHome();
-      });
-    }
-
-    // ---- EMPLOYEE VIEW ----
-    function getEmp() { return state.employees.find(function(e) { return e.id === state.setup.empId; }) || state.employees[0]; }
-    function initEmployeeView() {
-      var emp = getEmp(), st = state.stores.find(function(s) { return s.id === state.setup.storeId; }) || state.stores[0];
-      document.getElementById('empTopLogo').innerHTML = renderStoreLogoHtml(st, 'store-logo-sm');
-      document.getElementById('empTopName').textContent = emp.name;
-      document.getElementById('empTopStore').textContent = (st ? st.nickname + ' • ' : '') + emp.designation;
-      document.getElementById('empShiftSelect').innerHTML = state.shifts.map(function(s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
-      document.getElementById('empCalMonth').value = thisMonthISO();
-      switchEmpTab('home');
-    }
-    function switchEmpTab(tab) {
-      ['home', 'calendar', 'profile'].forEach(function(t) {
-        document.getElementById('emp-tab-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('enav-' + t).classList.toggle('active', t === tab);
-      });
-      if (tab === 'home') renderEmpHome(); if (tab === 'calendar') renderEmpCalendar(); if (tab === 'profile') renderEmpProfile();
-    }
-    function changeEmpShift(sid) { getEmp().shiftId = sid; saveState(); }
-    function renderEmpHome() {
-      var emp = getEmp(), open = state.logs.find(function(l) { return l.empId === emp.id && !l.outTs; });
-      var btn = document.getElementById('empPunchBtn'); btn.classList.toggle('out', !!open);
-      document.getElementById('empPunchBtnTitle').textContent = open ? '📸 PUNCH OUT' : '📸 PUNCH IN';
-    }
-    function renderEmpCalendar() { buildCalGrid('empCalGrid', document.getElementById('empCalMonth').value || thisMonthISO(), getEmp().id); }
-    function renderEmpProfile() {
-      var emp = getEmp();
-      document.getElementById('empProfileInfo').innerHTML = '<div class="row">' + (emp.profilePic ? '<img class="avatar-sm" src="' + emp.profilePic + '" />' : '<div class="avatar-sm">?</div>') + '<div style="flex:1;"><strong>' + esc(emp.name) + '</strong></div></div>';
-    }
-    function empChangeOwnPin(ev) {
-      ev.preventDefault(); var emp = getEmp(), op = document.getElementById('ecpOld').value.trim(), np = document.getElementById('ecpNew').value.trim();
-      if (String(emp.pin) !== op) { showToast('Current PIN is wrong', 'err'); return; }
-      if (!isPinUniqueForRoleAndStore('EMPLOYEE', emp.stores, np, emp.id)) { showToast('PIN already in use in this store!', 'err'); return; }
-      emp.pin = np; saveState(); showToast('PIN updated!');
-    }
-    function openHandoverModal() { openModal('<div class="card-title">Handover <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveHandover(event)" class="stack"><textarea id="hnNote" class="field" rows="3" required></textarea><button type="submit" class="btn btn-primary btn-full">Save</button></form>'); }
-    function saveHandover(e) { e.preventDefault(); state.handovers.unshift({ id: 'HND_' + Date.now(), date: todayISO(), note: document.getElementById('hnNote').value.trim() }); saveState(); closeModal(); showToast('Saved!'); }
-
-    // ---- MANAGEMENT VIEW ----
-    function initMgrView() {
-      var r = state.setup.role, st = state.stores.find(function(s) { return s.id === state.setup.storeId; }) || state.stores[0];
-      document.getElementById('mgrTopLogo').innerHTML = renderStoreLogoHtml(st, 'store-logo-sm');
-      document.getElementById('mgrTopName').textContent = r === 'SUPER_ADMIN' ? 'Super Admin' : r;
-      document.getElementById('mgrTopRole').textContent = r.replace('_', ' ');
-      document.getElementById('mnav-masters').classList.toggle('hidden', r !== 'SUPER_ADMIN');
-      document.getElementById('mnav-finance').classList.toggle('hidden', r === 'SUPERVISOR');
-      document.getElementById('mgrLeadersCard').classList.toggle('hidden', r === 'SUPERVISOR');
-      switchMgrTab('home');
-    }
-    function switchMgrTab(tab) {
-      if (tab === 'masters' && state.setup.role !== 'SUPER_ADMIN') return;
-      ['home', 'stores', 'calendar', 'hr', 'finance', 'masters'].forEach(function(t) {
-        var p = document.getElementById('mgr-tab-' + t), b = document.getElementById('mnav-' + t);
-        if (p) p.classList.toggle('hidden', t !== tab);
-        if (b) b.classList.toggle('active', t === tab);
-      });
-      if (tab === 'home') renderMgrHome();
-      if (tab === 'stores') renderMgrStoresTab();
-      if (tab === 'calendar') renderMgrCalendar();
-      if (tab === 'hr') renderMgrHR();
-      if (tab === 'finance') renderFinance();
-      if (tab === 'masters') renderMasters();
-    }
-    function renderMgrHome() {
-      var td = state.logs.filter(function(l) { return l.shiftDate === todayISO(); });
-      document.getElementById('kpiIn').textContent = td.length;
-      document.getElementById('mgrLiveList').innerHTML = td.map(function(l) {
-        return '<div class="list-item row">' + (l.inSelfie ? '<img class="selfie-thumb" src="' + l.inSelfie + '" />' : '') + '<div style="flex:1;"><strong>' + esc(l.empName) + '</strong></div></div>';
-      }).join('') || '<div class="list-item">No punches today.</div>';
-    }
-    function renderMgrStoresTab() {
-      document.getElementById('mgrPermittedStoresList').innerHTML = state.stores.map(function(s) {
-        return '<button type="button" class="store-pick-item" onclick="openWallQRModal(\'' + esc(s.id) + '\')"><div class="topbar-left">' + renderStoreLogoHtml(s, '') + '<div><strong>' + esc(s.nickname) + '</strong> — ' + esc(s.name) + '</div></div><span class="pill pill-warn">🖨️ Wall QR</span></button>';
-      }).join('');
-    }
-    function renderMgrCalendar() {
-      buildCalGrid('mgrCalGrid', document.getElementById('mgrCalMonth').value || thisMonthISO(), null);
-      document.getElementById('mgrHandoverList').innerHTML = state.handovers.map(function(h) { return '<div class="list-item">' + esc(h.note) + '</div>'; }).join('') || '<div class="list-item">No handovers.</div>';
-    }
-    function buildCalGrid(id, ym, empId) {
-      var p = ym.split('-').map(Number), days = new Date(p[0], p[1], 0).getDate(), html = '';
-      for (var d = 1; d <= days; d++) {
-        var ds = ym + '-' + String(d).padStart(2, '0');
-        var has = state.logs.some(function(l) { return l.shiftDate === ds && (!empId || l.empId === empId); });
-        html += '<div class="cal-cell ' + (has ? 'ok' : '') + '"><span>' + d + '</span></div>';
-      }
-      document.getElementById(id).innerHTML = html;
-    }
-    function renderMgrHR() {
-      var allow = canDisableStaff();
-      document.getElementById('mgrStaffList').innerHTML = state.employees.map(function(e) {
-        var off = e.active === false;
-        return '<div class="list-item' + (off ? ' inactive-emp' : '') + '"><div class="row">' + (e.profilePic ? '<img class="avatar-sm" src="' + e.profilePic + '" />' : '<div class="avatar-sm">?</div>') +
-          '<div style="flex:1;"><strong>' + esc(e.name) + '</strong> • PIN: <strong>' + esc(e.pin) + '</strong></div>' + (off ? '<span class="pill pill-warn">Disabled</span>' : '<span class="pill pill-green">Active</span>') + '</div>' +
-          '<div class="row-wrap" style="margin-top:8px;"><button type="button" class="btn btn-accent btn-sm" onclick="openEditEmpModal(\'' + e.id + '\')">✏️ Edit / Photo / PIN</button>' +
-          (allow ? (!off ? '<button type="button" class="btn btn-warn btn-sm" onclick="disableEmployee(\'' + e.id + '\')">⏸ Disable</button>' : '<button type="button" class="btn btn-primary btn-sm" onclick="enableEmployee(\'' + e.id + '\')">▶ Enable</button><button type="button" class="btn btn-danger btn-sm" onclick="purgeEmployee(\'' + e.id + '\')">🗑️ Delete</button>') : '') + '</div></div>';
-      }).join('');
-      document.getElementById('mgrLeadersList').innerHTML = state.leaders.filter(function(l) { return canEditRole(l.role); }).map(function(l) {
-        return '<div class="list-item row"><div><strong>' + esc(l.name) + '</strong> (' + esc(l.role) + ') • PIN: <strong>' + esc(l.pin) + '</strong></div><button type="button" class="btn btn-accent btn-sm" onclick="openEditLeaderModal(\'' + l.id + '\')">✏️ Edit</button></div>';
-      }).join('');
-    }
-    function disableEmployee(id) { var e = state.employees.find(function(x) { return x.id === id; }); if (e) { e.active = false; saveState(); renderMgrHR(); } }
-    function enableEmployee(id) { var e = state.employees.find(function(x) { return x.id === id; }); if (e) { e.active = true; saveState(); renderMgrHR(); } }
-    function purgeEmployee(id) { if (!confirm('Delete permanently?')) return; state.employees = state.employees.filter(function(x) { return x.id !== id; }); saveState(); renderMgrHR(); }
-    function readFile(input, cb) { if (!input || !input.files || !input.files[0]) { cb(''); return; } var r = new FileReader(); r.onload = function(ev) { cb(ev.target.result); }; r.readAsDataURL(input.files[0]); }
-    function openAddEmpModal() {
-      openModal('<div class="card-title">Add Staff <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveNewEmp(event)" class="stack"><input id="neName" class="field" placeholder="Full Name" required /><div class="grid2"><input id="nePin" class="field" placeholder="Unique PIN" required /><input id="neDesig" class="field" placeholder="Designation" required /></div><input id="nePic" type="file" accept="image/*" class="field" /><input id="neSal" type="number" class="field" value="20000" required /><button type="submit" class="btn btn-primary btn-full">Save</button></form>');
-    }
-    function saveNewEmp(e) {
-      e.preventDefault(); var pin = document.getElementById('nePin').value.trim(), stores = state.setup.storeId ? [state.setup.storeId] : ['ALL'];
-      if (!isPinUniqueForRoleAndStore('EMPLOYEE', stores, pin, null)) { showToast('PIN already in use in this store!', 'err'); return; }
-      readFile(document.getElementById('nePic'), function(picData) {
-        computeFaceDescriptorFromDataUrl(picData).then(function(desc) {
-          state.employees.push({ id: 'EMP_' + Date.now(), name: document.getElementById('neName').value.trim(), designation: document.getElementById('neDesig').value.trim(), pin: pin, profilePic: picData, faceDescriptor: desc, stores: stores, shiftId: state.shifts[0].id, baseSalary: Number(document.getElementById('neSal').value) || 0, active: true });
-          saveState(); closeModal(); renderMgrHR(); showToast(desc ? 'Employee & face signature saved!' : 'Employee added!');
-        });
-      });
-    }
-    function openEditEmpModal(id) {
-      var e = state.employees.find(function(x) { return x.id === id; }); if (!e) return;
-      openModal('<div class="card-title">Edit Staff / Photo / PIN <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveEditEmp(event,\'' + e.id + '\')" class="stack"><input id="eeName" class="field" value="' + esc(e.name) + '" required /><input id="eePin" class="field" value="' + esc(e.pin) + '" required /><input id="eePic" type="file" accept="image/*" class="field" /><button type="submit" class="btn btn-primary btn-full">Save</button></form>');
-    }
-    function saveEditEmp(ev, id) {
-      ev.preventDefault(); var e = state.employees.find(function(x) { return x.id === id; }); if (!e) return;
-      var pin = document.getElementById('eePin').value.trim();
-      if (!isPinUniqueForRoleAndStore('EMPLOYEE', e.stores, pin, e.id)) { showToast('PIN already in use!', 'err'); return; }
-      readFile(document.getElementById('eePic'), function(picData) {
-        e.name = document.getElementById('eeName').value.trim(); e.pin = pin;
-        if (picData) { computeFaceDescriptorFromDataUrl(picData).then(function(desc) { e.profilePic = picData; e.faceDescriptor = desc; saveState(); closeModal(); renderMgrHR(); showToast('Photo & face signature updated!'); }); }
-        else { saveState(); closeModal(); renderMgrHR(); showToast('Updated!'); }
-      });
-    }
-    function openAddLeaderModal() {
-      var opts = ['SUPERVISOR', 'PARTNER', 'MANAGING_PARTNER'].filter(canEditRole).map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
-      openModal('<div class="card-title">Add Leader <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveNewLeader(event)" class="stack"><select id="nlRole" class="field">' + opts + '</select><input id="nlName" class="field" placeholder="Name" required /><input id="nlPin" class="field" placeholder="Unique PIN" required /><button type="submit" class="btn btn-primary btn-full">Save</button></form>');
-    }
-    function saveNewLeader(ev) {
-      ev.preventDefault(); var r = document.getElementById('nlRole').value, p = document.getElementById('nlPin').value.trim();
-      if (!isPinUniqueForRoleAndStore(r, ['ALL'], p, null)) { showToast('Duplicate PIN', 'err'); return; }
-      state.leaders.push({ id: 'LDR_' + Date.now(), role: r, name: document.getElementById('nlName').value.trim(), pin: p, stores: ['ALL'], active: true });
-      saveState(); closeModal(); renderMgrHR();
-    }
-    function openEditLeaderModal(id) {
-      var l = state.leaders.find(function(x) { return x.id === id; }); if (!l) return;
-      openModal('<div class="card-title">Edit Leader <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveEditLeader(event,\'' + l.id + '\')" class="stack"><input id="elName" class="field" value="' + esc(l.name) + '" required /><input id="elPin" class="field" value="' + esc(l.pin) + '" required /><button type="submit" class="btn btn-primary btn-full">Save</button></form>');
-    }
-    function saveEditLeader(ev, id) {
-      ev.preventDefault(); var l = state.leaders.find(function(x) { return x.id === id; }); if (!l) return;
-      var p = document.getElementById('elPin').value.trim();
-      if (!isPinUniqueForRoleAndStore(l.role, l.stores, p, l.id)) { showToast('Duplicate PIN', 'err'); return; }
-      l.name = document.getElementById('elName').value.trim(); l.pin = p; saveState(); closeModal(); renderMgrHR();
-    }
-    function renderFinance() {
-      document.getElementById('finList').innerHTML = state.employees.filter(function(e) { return e.active !== false; }).map(function(e) { return '<div class="list-item row"><strong>' + esc(e.name) + '</strong><strong>₹' + e.baseSalary.toLocaleString() + '</strong></div>'; }).join('');
-    }
-    function switchMasterSub(sub) {
-      ['stores', 'security', 'flags'].forEach(function(s) {
-        document.getElementById('msub-' + s).classList.toggle('hidden', s !== sub);
-        document.getElementById('subtab-' + s).classList.toggle('active', s === sub);
-      });
-    }
-    function changeSuperAdminPin(e) {
-      e.preventDefault();
-      if (document.getElementById('secOldPin').value.trim() !== String(state.superAdminPin)) { showToast('Wrong current PIN', 'err'); return; }
-      var np = document.getElementById('secNewPin').value.trim(), cp = document.getElementById('secConfirmPin').value.trim();
-      if (np.length < 4 || np !== cp) { showToast('PINs must match (4+ digits)', 'err'); return; }
-      state.superAdminPin = np; saveState(); showToast('Super Admin PIN updated!');
-    }
-    function renderMasters() {
-      document.getElementById('storesMasterList').innerHTML = state.stores.map(function(s) {
-        var en = isStoreEnabled(s);
-        return '<div class="list-item stack"><div class="row"><div class="topbar-left">' + renderStoreLogoHtml(s, 'store-logo-sm') + '<div><strong>' + esc(s.nickname) + '</strong> — ' + esc(s.name) + '</div></div><button type="button" class="toggle ' + (en ? 'on' : '') + '" onclick="toggleStoreEnabled(\'' + s.id + '\')"></button></div>' +
-          '<div class="row-wrap"><button type="button" class="btn btn-warn btn-sm" onclick="openWallQRModal(\'' + s.id + '\')">🖨️ Wall QR</button><button type="button" class="btn btn-accent btn-sm" onclick="openEditStoreModal(\'' + s.id + '\')">✏️ Edit</button></div></div>';
-      }).join('');
-      document.getElementById('flagsMasterList').innerHTML = Object.keys(state.flags).map(function(k) {
-        return '<div class="switch-row"><span>' + esc(k) + '</span><button type="button" class="toggle ' + (state.flags[k] ? 'on' : '') + '" onclick="flipFlag(\'' + k + '\')"></button></div>';
-      }).join('');
-    }
-    function toggleStoreEnabled(sid) { var s = state.stores.find(function(x) { return x.id === sid; }); if (s) { s.enabled = !isStoreEnabled(s); saveState(); renderMasters(); } }
-    function flipFlag(k) { state.flags[k] = !state.flags[k]; saveState(); renderMasters(); }
-    function openAddStoreModal() {
-      openModal('<div class="card-title">Add Store <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveStore(event)" class="stack"><input id="nsName" class="field" placeholder="Full Name (e.g. Sree Havisha Hospital)" required /><div class="grid2"><input id="nsNick" class="field" placeholder="Nickname (SHH)" maxlength="6" /><input id="nsRad" type="number" class="field" value="60" required /></div><input id="nsLand" class="field" placeholder="Landmark" required /><div class="grid2"><input id="nsLat" type="number" step="any" class="field" value="16.0215" required /><input id="nsLng" type="number" step="any" class="field" value="80.9195" required /></div><button type="button" class="btn btn-accent btn-sm btn-full" onclick="fillStoreGPS(\'nsLat\',\'nsLng\',\'nsGpsStatus\')">📍 Use My Current GPS</button><div id="nsGpsStatus" style="font-size:11px;color:var(--muted);text-align:center;">Stand inside the branch &amp; tap above for exact coordinates.</div><button type="submit" class="btn btn-primary btn-full">Save Store</button></form>');
-    }
-    function saveStore(e) {
-      e.preventDefault(); var n = document.getElementById('nsName').value.trim();
-      state.stores.push({ id: 'ST_' + Date.now(), name: n, nickname: document.getElementById('nsNick').value.trim().toUpperCase() || makeStoreNick(n), logo: '🏥', bgColor: '#c9f7e1', fgColor: '#146e4c', landmark: document.getElementById('nsLand').value.trim(), lat: Number(document.getElementById('nsLat').value) || 16.0215, lng: Number(document.getElementById('nsLng').value) || 80.9195, radius: Number(document.getElementById('nsRad').value) || 60, enabled: true });
-      saveState(); closeModal(); renderMasters(); showToast('Store added!');
-    }
-    function openEditStoreModal(id) {
-      var s = state.stores.find(function(x) { return x.id === id; }); if (!s) return;
-      openModal('<div class="card-title">Edit Store <button type="button" class="pill pill-gray" onclick="closeModal()">Close</button></div><form onsubmit="saveEditStore(event,\'' + s.id + '\')" class="stack"><input id="esName" class="field" value="' + esc(s.name) + '" required /><div class="grid2"><input id="esNick" class="field" value="' + esc(s.nickname || '') + '" maxlength="6" required /><input id="esRad" type="number" class="field" value="' + (s.radius || 60) + '" required /></div><input id="esLand" class="field" value="' + esc(s.landmark || '') + '" required /><div class="grid2"><input id="esLat" type="number" step="any" class="field" value="' + (s.lat || 16.0215) + '" required /><input id="esLng" type="number" step="any" class="field" value="' + (s.lng || 80.9195) + '" required /></div><button type="button" class="btn btn-accent btn-sm btn-full" onclick="fillStoreGPS(\'esLat\',\'esLng\',\'esGpsStatus\')">📍 Use My Current GPS</button><div id="esGpsStatus" style="font-size:11px;color:var(--muted);text-align:center;">Stand inside the branch &amp; tap above to update coordinates.</div><button type="submit" class="btn btn-primary btn-full">Update Store</button></form>');
-    }
-    function saveEditStore(e, id) {
-      e.preventDefault(); var s = state.stores.find(function(x) { return x.id === id; }); if (!s) return;
-      s.name = document.getElementById('esName').value.trim(); s.nickname = document.getElementById('esNick').value.trim().toUpperCase() || makeStoreNick(s.name);
-      s.landmark = document.getElementById('esLand').value.trim(); s.lat = Number(document.getElementById('esLat').value) || 16.0215;
-      s.lng = Number(document.getElementById('esLng').value) || 80.9195; s.radius = Number(document.getElementById('esRad').value) || 60;
-      saveState(); closeModal(); renderMasters(); showToast('Store updated!');
-    }
-
-    loadState();
-    routeApp();
-  </script>
-</body>
-</html>
+      <button type="button" class="btn btn-outline btn-sm" onclick="lockDevice()">Lock</
