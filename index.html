@@ -3,40 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8f9fb" />
+  <meta name="theme-color" content="#fff6f0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>GeoAttend — Medical Workforce Platform</title>
+  <title>GeoAttend v7 — Cheerful Medical Workforce Suite</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #fcfcfd;
-      --surface-elevated: #ffffff;
-      --surface-subtle: #edf0f4;
-      --border: #dfe4ec;
-      --border-strong: #c7d0dd;
-      --text: #1c2430;
-      --text-secondary: #526071;
-      --text-muted: #7c8a9d;
-      --accent: #2c3e50;
-      --accent-hover: #1f2d3b;
-      --accent-soft: #e9eef3;
-      --success: #1a7f5a;
-      --success-bg: #e7f6ef;
-      --warn: #9a6700;
-      --warn-bg: #fdf5e6;
-      --danger: #b4233b;
-      --danger-bg: #fcecee;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 2px 6px rgba(28, 36, 48, 0.04);
-      --shadow-md: 0 10px 30px rgba(28, 36, 48, 0.07);
+      --bg: linear-gradient(135deg, #fff3e8 0%, #eafff5 48%, #eef3ff 100%);
+      --surface: #ffffff;
+      --surface-soft: #f9f6ff;
+      --border: #e5dcf7;
+      --border-strong: #cfbff2;
+      --text: #2a213d;
+      --text-secondary: #5f5375;
+      --text-muted: #7f7396;
+
+      /* Jolly Pastel Palette */
+      --brand: #1fb880;
+      --brand-hover: #179b6a;
+      --brand-grad: linear-gradient(135deg, #27cf91, #149e6b);
+      --sky-grad: linear-gradient(135deg, #56a8ff, #2f7df6);
+      --lav-grad: linear-gradient(135deg, #ece0ff, #d4e8ff);
+      --peach-grad: linear-gradient(135deg, #ffe7d4, #ffd8e8);
+      --mint: #c9f7e1; --mint-deep: #0f6b48;
+      --sky: #d1ebff; --sky-deep: #1558a8;
+      --lavender: #ebdfff; --lavender-deep: #5c31a6;
+      --peach: #ffe3cc; --peach-deep: #a8480f;
+      --butter: #fff2b2; --butter-deep: #875900;
+      --rose: #ffd6e6; --rose-deep: #b51853;
+
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 4px 12px rgba(92, 49, 166, 0.08);
+      --shadow-md: 0 10px 28px rgba(92, 49, 166, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background: var(--bg); color: var(--text);
+      background: var(--bg); background-attachment: fixed; color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 14px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -44,121 +49,134 @@
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
+    a { text-decoration: none; font-weight: 700; }
     .hidden { display: none !important; }
 
-    /* Layout Shell */
+    /* Shell */
     .app-shell {
-      max-width: 960px; margin: 0 auto; min-height: 100vh;
+      max-width: 980px; margin: 0 auto; min-height: 100vh;
       display: flex; flex-direction: column;
-      padding: 0 0 78px 0;
+      padding: 0 0 82px 0;
     }
     @media (min-width: 720px) {
-      .app-shell { padding: 20px 20px 48px 20px; }
+      .app-shell { padding: 18px 18px 48px 18px; }
     }
 
-    /* Top Header */
+    /* Header */
     .topbar {
-      background: var(--surface-elevated);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 13px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: var(--shadow-sm);
     }
     @media (min-width: 720px) {
-      .topbar { border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; border-bottom: none; }
+      .topbar { border: 2px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; border-bottom: none; }
     }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: var(--accent); color: #fff;
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--brand-grad); color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; letter-spacing: 0.04em; flex-shrink: 0;
+      font-weight: 900; font-size: 15px; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 158, 107, 0.28);
     }
-    .brand-title { font-weight: 800; font-size: 15.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-weight: 900; font-size: 16px; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
-    /* Primary Navigation Bar (Desktop Top / Mobile Bottom) */
+    /* Nav Bar (Desktop Top / Mobile Bottom) */
     .nav-bar {
-      display: flex; gap: 4px;
-      background: var(--surface-elevated);
+      display: flex; gap: 6px;
+      background: #ffffff;
       padding: 8px 10px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--border);
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
-      box-shadow: 0 -4px 16px rgba(28, 36, 48, 0.06);
+      box-shadow: 0 -4px 18px rgba(92, 49, 166, 0.10);
     }
     @media (min-width: 720px) {
       .nav-bar {
         position: static;
-        border: 1px solid var(--border);
+        border: 2px solid var(--border);
         border-radius: 0 0 var(--radius) var(--radius);
         box-shadow: var(--shadow-sm);
-        margin-bottom: 18px;
-        padding: 8px 12px;
+        margin-bottom: 16px;
+        padding: 9px 12px;
       }
     }
     .nav-btn {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; padding: 8px 6px; border-radius: 10px;
-      font-size: 11px; font-weight: 700; color: var(--text-secondary);
-      transition: background 0.15s, color 0.15s;
+      gap: 2px; padding: 9px 6px; border-radius: 13px;
+      font-size: 11px; font-weight: 800; color: var(--text-secondary);
+      background: #f8f5ff; border: 2px solid transparent;
     }
-    .nav-btn:hover { background: var(--surface-subtle); color: var(--text); }
-    .nav-btn.active { background: var(--accent); color: #fff; }
+    .nav-btn:hover { background: var(--lavender); color: var(--lavender-deep); }
+    .nav-btn.active { background: var(--lav-grad); color: #361a73; border-color: #b494f5; }
     @media (min-width: 720px) {
-      .nav-btn { flex-direction: row; gap: 7px; font-size: 13px; padding: 9px 12px; }
+      .nav-btn { flex-direction: row; gap: 6px; font-size: 13px; padding: 9px 12px; }
     }
 
-    /* Main Content & Cards */
+    /* Prominent In-App Notification Banner (NOT a bubble) */
+    .notif-banner-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .notif-banner {
+      background: linear-gradient(135deg, #fff3bf, #ffe1ec);
+      border: 2px solid #f5cb5c;
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .notif-banner-title { font-weight: 900; font-size: 13.5px; color: #7a4d00; margin-bottom: 2px; }
+    .notif-banner-msg { font-size: 13px; color: #3d2a4d; font-weight: 600; }
+    .notif-banner-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+
+    /* Cards & Layout */
     .main-pad { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     @media (min-width: 720px) { .main-pad { padding: 0; gap: 16px; } }
-
     .card {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
     }
+    .card-mint { background: linear-gradient(135deg, #fff 0%, #defaec 100%); border-color: #9be8c5; }
+    .card-sky { background: linear-gradient(135deg, #fff 0%, #dceeff 100%); border-color: #a3ceff; }
+    .card-lav { background: linear-gradient(135deg, #fff 0%, #f0e6ff 100%); border-color: #ceb4ff; }
+    .card-peach { background: linear-gradient(135deg, #fff 0%, #ffe8d6 100%); border-color: #fabc91; }
+    .card-butter { background: linear-gradient(135deg, #fff 0%, #fff5c7 100%); border-color: #f5d66b; }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .card-title { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
-    .card-sub { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0 0; }
+    .card-title { font-size: 15.5px; font-weight: 900; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0; }
 
-    /* Subtabs / Directory Pills */
-    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    /* Subtabs */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .subtab {
-      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      background: var(--surface-subtle); color: var(--text-secondary);
-      border: 1px solid transparent; transition: all 0.15s;
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      background: #f4f0fc; color: var(--text-secondary); border: 2px solid transparent;
     }
     .subtab:hover { border-color: var(--border-strong); color: var(--text); }
-    .subtab.active { background: var(--accent); color: #fff; }
+    .subtab.active { background: var(--peach-grad); color: #541f46; border-color: #f4a4c4; }
 
-    /* Controls */
+    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 700; font-size: 13px;
-      transition: background 0.15s, transform 0.08s;
+      padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 800; font-size: 13px;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-outline { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border-strong); }
-    .btn-outline:hover { background: var(--surface-subtle); }
-    .btn-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #eed6a4; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #f2bcc6; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 12px rgba(20, 158, 107, 0.28); }
+    .btn-sky { background: var(--sky-grad); color: #fff; box-shadow: 0 4px 12px rgba(47, 125, 246, 0.25); }
+    .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-warn { background: var(--butter); color: var(--butter-deep); border: 2px solid #f2ce57; }
+    .btn-danger { background: var(--rose); color: var(--rose-deep); border: 2px solid #f59ec0; }
+    .btn-call { background: var(--mint); color: var(--mint-deep); border: 1.5px solid #7fe0b5; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-msg { background: var(--sky); color: var(--sky-deep); border: 1.5px solid #8bc4ff; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
     .btn-full { width: 100%; }
 
     .field {
       width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong); background: var(--surface);
-      font-size: 13.5px; transition: border-color 0.15s, box-shadow 0.15s;
+      border: 2px solid var(--border-strong); background: #fff; font-size: 13.5px;
     }
-    .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .field:focus { outline: none; border-color: #9e75f0; box-shadow: 0 0 0 3px var(--lavender); }
+    .label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
 
     .grid2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 520px) { .grid2 { grid-template-columns: 1fr 1fr; } }
@@ -168,81 +186,77 @@
     .row-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* KPIs */
-    .kpi { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: left; }
-    .kpi-num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    .kpi { border-radius: var(--radius); padding: 14px; border: 2px solid transparent; }
+    .kpi-mint { background: var(--mint); color: var(--mint-deep); border-color: #93e4be; }
+    .kpi-sky { background: var(--sky); color: var(--sky-deep); border-color: #9acaff; }
+    .kpi-peach { background: var(--peach); color: var(--peach-deep); border-color: #f9bd91; }
+    .kpi-num { font-size: 26px; font-weight: 900; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; margin-top: 2px; }
 
     /* Badges & Avatars */
-    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .pill-ok { background: var(--success-bg); color: var(--success); }
-    .pill-warn { background: var(--warn-bg); color: var(--warn); }
-    .pill-danger { background: var(--danger-bg); color: var(--danger); }
-    .pill-neutral { background: var(--surface-subtle); color: var(--text-secondary); }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .pill-ok { background: var(--mint); color: var(--mint-deep); }
+    .pill-warn { background: var(--butter); color: var(--butter-deep); }
+    .pill-danger { background: var(--rose); color: var(--rose-deep); }
+    .pill-neutral { background: var(--lavender); color: var(--lavender-deep); }
 
     .avatar {
-      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
-      background: var(--surface-subtle); border: 1px solid var(--border);
+      width: 44px; height: 44px; border-radius: 13px; object-fit: cover;
+      background: var(--lavender); border: 2px solid #fff; box-shadow: var(--shadow-sm);
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; color: var(--text-secondary); flex-shrink: 0; font-size: 13px;
+      font-weight: 900; color: var(--lavender-deep); flex-shrink: 0; font-size: 13px;
     }
 
-    /* Role Selector Buttons on Login */
+    /* Role Selector */
     .role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 520px) { .role-grid { grid-template-columns: repeat(3, 1fr); } }
     .role-btn {
       padding: 11px 10px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong); background: var(--surface);
-      font-size: 12.5px; font-weight: 700; color: var(--text-secondary); text-align: center;
+      border: 2px solid var(--border-strong); background: #fff;
+      font-size: 12.5px; font-weight: 800; color: var(--text-secondary); text-align: center;
     }
-    .role-btn:hover { background: var(--surface-subtle); color: var(--text); }
-    .role-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .role-btn:hover { background: var(--lavender); color: var(--lavender-deep); }
+    .role-btn.active { background: var(--lav-grad); color: #361a73; border-color: #9e75f0; }
 
-    /* List Items */
     .list-item {
-      padding: 14px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; border-radius: 14px;
+      background: #fff; border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .list-item.inactive { background: #fbf4f5; border-color: #ebd0d5; opacity: 0.88; }
+    .list-item.inactive { background: #fff1f5; border-color: #f7b5cc; }
 
-    /* Punch Button */
     .punch-btn {
-      width: 100%; padding: 20px; border-radius: 14px;
-      font-size: 17px; font-weight: 800; color: #fff;
-      background: var(--success);
-      box-shadow: 0 6px 18px rgba(26, 127, 90, 0.22);
+      width: 100%; padding: 20px; border-radius: 18px;
+      font-size: 18px; font-weight: 900; color: #fff;
+      background: var(--brand-grad);
+      box-shadow: 0 8px 22px rgba(20, 158, 107, 0.30);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
-    .punch-btn.out { background: var(--danger); box-shadow: 0 6px 18px rgba(180, 35, 59, 0.22); }
+    .punch-btn.out { background: linear-gradient(135deg, #ff5d8f, #d92662); box-shadow: 0 8px 22px rgba(217, 38, 98, 0.30); }
 
-    /* Toggle Switch */
-    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: 13px; }
-    .toggle { width: 42px; height: 24px; border-radius: 999px; background: #cbd3de; position: relative; flex-shrink: 0; }
-    .toggle.on { background: var(--success); }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 12px; background: #fff; border: 1.5px solid var(--border); font-weight: 700; font-size: 13px; }
+    .toggle { width: 44px; height: 24px; border-radius: 999px; background: #d5cce6; position: relative; flex-shrink: 0; }
+    .toggle.on { background: #1fb880; }
     .toggle::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform 0.15s; }
-    .toggle.on::after { transform: translateX(18px); }
+    .toggle.on::after { transform: translateX(20px); }
 
-    /* Calendar Grid */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-cell { min-height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
-    .cal-cell.ok { background: var(--success-bg); border-color: #a9dec7; color: var(--success); }
+    .cal-cell { min-height: 44px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--text-secondary); }
+    .cal-cell.ok { background: var(--mint); border-color: #84dfb8; color: var(--mint-deep); }
 
-    /* Modals & Toasts */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 36, 48, 0.45); z-index: 800; display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(42, 33, 61, 0.45); z-index: 800; display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
     @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
-    .modal-box { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; background: var(--surface-elevated); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); max-width: 92vw; text-align: center; pointer-events: none; box-shadow: var(--shadow-md); }
-    .toast.err { background: var(--danger); }
-    .toast.ok { background: var(--success); }
+    .modal-box { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 20px; padding: 20px; box-shadow: var(--shadow-md); border: 2px solid var(--border); }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; background: #149e6b; max-width: 92vw; text-align: center; pointer-events: none; box-shadow: var(--shadow-md); }
+    .toast.err { background: #c92652; }
 
-    /* Camera & QR Poster */
-    .cam-wrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #141921; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
+    .cam-wrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: #141921; aspect-ratio: 4 / 3; border: 2px solid var(--border); }
     .cam-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scaleX(-1); }
     .cam-status-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
-    .cam-badge { padding: 7px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; text-align: center; background: var(--surface-subtle); color: var(--text-secondary); }
-    .cam-badge.ok { background: var(--success-bg); color: var(--success); }
-    .cam-badge.fail { background: var(--danger-bg); color: var(--danger); }
-    .qr-poster { border: 2px dashed var(--border-strong); border-radius: 16px; padding: 24px; text-align: center; background: #fff; }
+    .cam-badge { padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 800; text-align: center; background: var(--lavender); color: var(--lavender-deep); }
+    .cam-badge.ok { background: var(--mint); color: var(--mint-deep); }
+    .cam-badge.fail { background: var(--rose); color: var(--rose-deep); }
+    .qr-poster { border: 3px dashed #b494f5; border-radius: 18px; padding: 24px; text-align: center; background: #fff; }
     .qr-poster img { width: 220px; height: 220px; margin: 12px auto; display: block; }
     @media print {
       body * { visibility: hidden !important; }
@@ -270,31 +284,31 @@
 <body>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- SCREEN 1: DECLUTTERED LOGIN -->
+  <!-- SCREEN 1: LOGIN -->
   <div id="screen-setup" class="app-shell">
     <div class="topbar">
       <div class="brand">
-        <div class="brand-mark">GA</div>
+        <div class="brand-mark">🏥</div>
         <div>
           <div class="brand-title">GeoAttend</div>
-          <div class="brand-sub">Workforce Attendance &amp; HR Suite</div>
+          <div class="brand-sub">Cheerful Medical Workforce Suite</div>
         </div>
       </div>
-      <span class="pill pill-neutral">v6.2</span>
+      <span class="pill pill-ok">ver.7</span>
     </div>
-    <div class="main-pad" style="max-width:520px;width:100%;margin:24px auto;">
-      <div class="card stack">
+    <div class="main-pad" style="max-width:540px;width:100%;margin:18px auto;">
+      <div class="card card-lav stack">
         <div>
-          <h2 class="card-title">Sign in</h2>
-          <p class="card-sub">Select your role, confirm your facility, and enter your unique PIN.</p>
+          <h2 class="card-title">Welcome Back ✨</h2>
+          <p class="card-sub">Select your role, confirm your store, and enter your PIN.</p>
         </div>
         <div>
           <label class="label">Role</label>
           <div class="role-grid" id="setupRoleButtons"></div>
         </div>
-        <div id="setupStoreWrap">
+        <div>
           <label class="label">Facility / Store</label>
-          <div id="setupActiveStoreTab" class="list-item" style="background:var(--accent-soft);border-color:var(--border-strong);padding:10px 12px;margin-bottom:6px;"></div>
+          <div id="setupActiveStoreTab" class="list-item" style="background:#e9fff4;border-color:#84dfb8;padding:10px 12px;margin-bottom:6px;"></div>
           <div id="setupOtherStoresWrap" class="hidden">
             <select id="setupStoreDropdown" class="field" onchange="pickSetupStore(this.value)"></select>
           </div>
@@ -303,8 +317,8 @@
           <label class="label">PIN</label>
           <input id="setupLoginPin" type="password" inputmode="numeric" class="field" placeholder="Enter your PIN" autocomplete="off" />
         </div>
-        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Continue</button>
-        <button type="button" class="btn btn-outline btn-sm btn-full" onclick="openBuddyLoginModal()">Buddy Punch (Quick Camera)</button>
+        <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Sign In ✨</button>
+        <button type="button" class="btn btn-outline btn-sm btn-full" onclick="openBuddyLoginModal()">Quick Buddy Punch</button>
       </div>
     </div>
   </div>
@@ -313,13 +327,13 @@
   <div id="screen-pinlock" class="app-shell hidden">
     <div class="topbar">
       <div class="brand">
-        <div class="brand-mark">GA</div>
+        <div class="brand-mark">🔐</div>
         <div><div class="brand-title" id="lockTopName">Profile Locked</div><div class="brand-sub" id="lockTopRole">Enter PIN to resume</div></div>
       </div>
       <button type="button" class="btn btn-outline btn-sm" onclick="switchAccount()">Switch Account</button>
     </div>
     <div class="main-pad" style="max-width:420px;width:100%;margin:40px auto;">
-      <div class="card stack" style="text-align:center;">
+      <div class="card card-sky stack" style="text-align:center;">
         <div class="card-title" style="justify-content:center;">Unlock Session</div>
         <input id="unlockPinInput" type="password" inputmode="numeric" class="field" placeholder="PIN" style="text-align:center;font-size:18px;letter-spacing:0.25em;" />
         <button type="button" class="btn btn-primary btn-full" onclick="unlockWithPin()">Unlock</button>
@@ -334,4 +348,157 @@
         <div class="brand-mark" id="empTopInitials">EM</div>
         <div><div class="brand-title" id="empTopName">Employee</div><div class="brand-sub" id="empTopStore">Facility</div></div>
       </div>
-      <button type="button" class="btn btn-outline btn-sm" onclick="lockDevice()">Lock</
+      <button type="button" class="btn btn-outline btn-sm" onclick="lockDevice()">Lock</button>
+    </div>
+    <nav class="nav-bar">
+      <button type="button" class="nav-btn active" id="enav-home" onclick="switchEmpTab('home')">🏠<span>Home</span></button>
+      <button type="button" class="nav-btn" id="enav-calendar" onclick="switchEmpTab('calendar')">📅<span>Calendar</span></button>
+      <button type="button" class="nav-btn" id="enav-profile" onclick="switchEmpTab('profile')">👤<span>Profile</span></button>
+    </nav>
+    <div id="empNotifBanners" class="notif-banner-wrap"></div>
+    <main id="emp-tab-home" class="main-pad">
+      <div class="card card-mint stack">
+        <div class="row">
+          <div>
+            <div class="card-sub" id="empLiveDate">Today</div>
+            <div style="font-size:24px;font-weight:900;" id="empLiveClock">--:--</div>
+          </div>
+          <select id="empShiftSelect" class="field" style="width:auto;" onchange="changeEmpShift(this.value)"></select>
+        </div>
+        <button type="button" id="empPunchBtn" class="punch-btn" onclick="openSelfieQRPunchModal()">
+          <span id="empPunchBtnTitle">📸 Punch In</span>
+          <span style="font-size:12px;font-weight:600;opacity:0.92;">Geofence + Wall QR + Face Verification</span>
+        </button>
+        <div class="grid2">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openHandoverModal()">Handover Note</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openBuddyLoginModal()">Buddy Punch</button>
+        </div>
+      </div>
+    </main>
+    <main id="emp-tab-calendar" class="main-pad hidden">
+      <div class="card card-sky stack">
+        <div class="row"><div class="card-title">Attendance History</div><input type="month" id="empCalMonth" class="field" style="width:auto;" onchange="renderEmpCalendar()" /></div>
+        <div class="cal-grid" id="empCalGrid"></div>
+      </div>
+    </main>
+    <main id="emp-tab-profile" class="main-pad hidden">
+      <div class="card card-lav stack">
+        <div class="card-header"><h3 class="card-title">My Profile</h3><span class="pill pill-neutral">Admin Managed</span></div>
+        <div id="empProfileInfo" class="stack"></div>
+      </div>
+      <div class="card card-peach stack">
+        <h3 class="card-title">Change My PIN</h3>
+        <form onsubmit="empChangeOwnPin(event)" class="stack">
+          <input id="ecpOld" type="password" inputmode="numeric" class="field" placeholder="Current PIN" required />
+          <input id="ecpNew" type="password" inputmode="numeric" class="field" placeholder="New Unique PIN" required />
+          <button type="submit" class="btn btn-primary btn-sm">Update PIN</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCREEN 4: MANAGEMENT / ADMIN PORTAL -->
+  <div id="screen-mgr" class="app-shell hidden">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="mgrTopInitials">SA</div>
+        <div><div class="brand-title" id="mgrTopName">Dashboard</div><div class="brand-sub" id="mgrTopRole">Role</div></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="lockDevice()">Lock</button>
+    </div>
+    <nav class="nav-bar">
+      <button type="button" class="nav-btn active" id="mnav-home" onclick="switchMgrTab('home')">🏠<span>Home</span></button>
+      <button type="button" class="nav-btn" id="mnav-stores" onclick="switchMgrTab('stores')">🏪<span>Stores</span></button>
+      <button type="button" class="nav-btn" id="mnav-hr" onclick="switchMgrTab('hr')">👥<span>HR</span></button>
+      <button type="button" class="nav-btn" id="mnav-calendar" onclick="switchMgrTab('calendar')">📅<span>Calendar</span></button>
+      <button type="button" class="nav-btn" id="mnav-masters" onclick="switchMgrTab('masters')">⚙️<span>Masters</span></button>
+    </nav>
+    <div id="mgrNotifBanners" class="notif-banner-wrap"></div>
+
+    <!-- HOME -->
+    <main id="mgr-tab-home" class="main-pad">
+      <div class="grid3">
+        <div class="kpi kpi-mint"><div class="kpi-num" id="kpiIn">0</div><div class="kpi-lbl">Punches Today</div></div>
+        <div class="kpi kpi-sky"><div class="kpi-num" id="kpiStaff">0</div><div class="kpi-lbl">Active Staff</div></div>
+        <div class="kpi kpi-peach"><div class="kpi-num" id="kpiStores">0</div><div class="kpi-lbl">Active Stores</div></div>
+      </div>
+      <div class="card card-sky stack">
+        <div class="card-header"><h3 class="card-title">Live Attendance (Today)</h3></div>
+        <div id="mgrLiveList" class="stack"></div>
+      </div>
+    </main>
+
+    <!-- STORES HUB -->
+    <main id="mgr-tab-stores" class="main-pad hidden">
+      <div class="card card-mint stack">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Stores &amp; Facilities</h3>
+            <p class="card-sub">Manage GPS geofences, map links, active roles, and printable Wall QRs.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddStore" onclick="openStoreModal(null)">+ Add New</button>
+        </div>
+        <div id="storesHubList" class="stack"></div>
+      </div>
+    </main>
+
+    <!-- HR REGISTER (5 Separate Directories + Shifts + Call & Message Icons) -->
+    <main id="mgr-tab-hr" class="main-pad hidden">
+      <div class="card card-lav">
+        <div class="subtabs">
+          <button type="button" class="subtab active" id="hrtab-EMPLOYEE" onclick="switchHRTab('EMPLOYEE')">Employees</button>
+          <button type="button" class="subtab" id="hrtab-SUPERVISOR" onclick="switchHRTab('SUPERVISOR')">Supervisors</button>
+          <button type="button" class="subtab" id="hrtab-CONSULTANT" onclick="switchHRTab('CONSULTANT')">Consultants</button>
+          <button type="button" class="subtab" id="hrtab-MANAGEMENT" onclick="switchHRTab('MANAGEMENT')">Management</button>
+          <button type="button" class="subtab" id="hrtab-SUPER_ADMIN" onclick="switchHRTab('SUPER_ADMIN')">Administration</button>
+          <button type="button" class="subtab" id="hrtab-SHIFTS" onclick="switchHRTab('SHIFTS')">Shifts</button>
+        </div>
+        <div id="hrSectionContent" class="stack"></div>
+      </div>
+    </main>
+
+    <!-- CALENDAR -->
+    <main id="mgr-tab-calendar" class="main-pad hidden">
+      <div class="card card-sky stack">
+        <div class="row"><h3 class="card-title">Attendance Calendar</h3><input type="month" id="mgrCalMonth" class="field" style="width:auto;" onchange="renderMgrCalendar()" /></div>
+        <div class="cal-grid" id="mgrCalGrid"></div>
+      </div>
+      <div class="card card-peach stack"><h3 class="card-title">Recent Handover Notes</h3><div id="mgrHandoverList" class="stack"></div></div>
+    </main>
+
+    <!-- MASTERS -->
+    <main id="mgr-tab-masters" class="main-pad hidden">
+      <div class="card card-butter">
+        <div class="subtabs">
+          <button type="button" class="subtab active" id="msub-btn-roles" onclick="switchMasterSub('roles')">Job Roles</button>
+          <button type="button" class="subtab" id="msub-btn-flags" onclick="switchMasterSub('flags')">System Controls</button>
+          <button type="button" class="subtab" id="msub-btn-security" onclick="switchMasterSub('security')">Security</button>
+        </div>
+        <div id="msub-roles" class="stack"></div>
+        <div id="msub-flags" class="stack hidden"></div>
+        <div id="msub-security" class="stack hidden">
+          <h4 class="card-title">Update Super Admin PIN</h4>
+          <form onsubmit="changeSuperAdminPin(event)" class="stack">
+            <input id="secOldPin" type="password" inputmode="numeric" class="field" placeholder="Current Super Admin PIN" required />
+            <input id="secNewPin" type="password" inputmode="numeric" class="field" placeholder="New PIN (4–8 digits)" required />
+            <input id="secConfirmPin" type="password" inputmode="numeric" class="field" placeholder="Confirm New PIN" required />
+            <button type="submit" class="btn btn-primary btn-sm">Update PIN</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'geoattend_v7_state';
+    var SESSION_KEY = 'geoattend_v7_session';
+    var LAST_STORE_KEY = 'geoattend_v7_last_store';
+    var DEFAULT_ADMIN_PIN = '9189';
+    var FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model';
+
+    var ROLE_RANK = { EMPLOYEE: 1, CONSULTANT: 2, SUPERVISOR: 3, MANAGEMENT
